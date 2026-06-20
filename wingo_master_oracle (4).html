@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="WINGO MASTER ORACLE — free adaptive WinGo predictor for 30S and 1M modes. No login, no payment.">
+  <title>WINGO SUPREME ORACLE · ACHIEVER EDITION</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --secondary: #06b6d4;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --big: #16a34a;
+      --small: #dc2626;
+      --violet: #8b5cf6;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-glow: 0 0 30px rgba(37, 99, 235, 0.12);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #eef2f7 100%);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app { max-width: 520px; margin: 0 auto; min-height: 100%; padding: 16px 16px 100px; position: relative; }
+    .app-header {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeIn 0.6s ease;
+      border: 1px solid rgba(37,99,235,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px; font-weight: 900;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+    }
+    .brand-text h1 { font-size: 15px; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-text p { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+    .header-pills { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .pill { font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 99px; background: #f1f5f9; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); }
+    .pill.live { background: #dcfce7; color: var(--success); border-color: #bbf7d0; }
+    .pill.local { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .pill.cloud { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
+    .pill.cloud.off { background: #f1f5f9; color: var(--muted); }
+    .pill.big { background: #dcfce7; color: var(--success); }
+    .pill.small { background: #fee2e2; color: var(--danger); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .dot.live { background: var(--success); animation: blink 1.5s infinite; }
+    .dot.local { background: var(--warning); }
+    .dot.cloud { background: var(--primary); animation: blink 2s infinite; }
+    .dot.cloud.off { background: var(--muted); animation: none; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.6s ease;
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+    .card.glass { background: rgba(255,255,255,0.82); backdrop-filter: blur(12px); }
+    .card-title {
+      font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-btn {
+      border: 2px solid var(--border); background: #fff; border-radius: 14px; padding: 14px;
+      font-weight: 900; font-size: 14px; color: var(--text); cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .mode-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
+    .mode-btn svg { width: 18px; height: 18px; }
+    .prediction-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      border: 1px solid rgba(37,99,235,0.15);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .prediction-card::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%); pointer-events: none;
+    }
+    .prediction-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; position: relative; }
+    .prediction-period { font-size: 20px; font-weight: 900; color: var(--primary); margin: 6px 0; font-family: 'SF Mono', monospace; position: relative; }
+    .prediction-result { font-size: 56px; font-weight: 1000; margin: 8px 0; letter-spacing: 1px; position: relative; line-height: 1; }
+    .prediction-result.big { color: var(--big); text-shadow: 0 0 20px rgba(22, 163, 74, 0.2); }
+    .prediction-result.small { color: var(--small); text-shadow: 0 0 20px rgba(220, 38, 38, 0.2); }
+    .prediction-meta { display: flex; justify-content: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; position: relative; }
+    .meta-chip { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 800; min-width: 76px; }
+    .meta-chip .label { display: block; font-size: 9px; color: var(--muted); font-weight: 700; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .confidence-bar { height: 10px; background: #e2e8f0; border-radius: 99px; margin-top: 14px; overflow: hidden; position: relative; }
+    .confidence-fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); border-radius: 99px; transition: width 0.5s ease; position: relative; }
+    .confidence-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); animation: shimmer 1.5s infinite; }
+    .confidence-text { font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 6px; position: relative; }
+    .warning-zone { color: var(--warning); font-weight: 900; }
+    .timer-ring {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: conic-gradient(var(--primary) 0%, var(--secondary) var(--progress, 0%), #e2e8f0 var(--progress, 0%));
+      margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.12);
+    }
+    .timer-ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; }
+    .timer-text { position: relative; z-index: 1; font-size: 36px; font-weight: 900; color: var(--text); font-family: 'SF Mono', monospace; }
+    .timer-caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; font-weight: 700; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-cell { background: #f8fafc; border-radius: 12px; padding: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat-value { font-size: 26px; font-weight: 1000; color: var(--text); }
+    .stat-value.win { color: var(--success); }
+    .stat-value.loss { color: var(--danger); }
+    .stat-label { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-top: 3px; letter-spacing: 0.4px; }
+    .target-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .target-progress { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .target-fill { height: 100%; background: linear-gradient(90deg, var(--success), var(--primary)); border-radius: 99px; transition: width 0.4s ease; }
+    .target-text { font-size: 11px; font-weight: 800; color: var(--muted); min-width: 70px; text-align: right; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+    .history-item { display: grid; grid-template-columns: 1fr 50px 50px 60px; align-items: center; gap: 8px; padding: 10px 12px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); font-size: 12px; transition: transform 0.15s; }
+    .history-item:hover { transform: translateX(2px); }
+    .history-item.win { border-left: 4px solid var(--success); }
+    .history-item.loss { border-left: 4px solid var(--danger); }
+    .history-item.pending { border-left: 4px solid var(--warning); }
+    .history-period { font-weight: 900; color: var(--text); }
+    .history-ball { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 14px; margin: 0 auto; }
+    .history-ball.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .history-ball.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .history-ball.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .history-size { font-weight: 900; text-align: center; }
+    .history-status { font-weight: 900; text-align: center; font-size: 11px; }
+    .history-status.win { color: var(--success); }
+    .history-status.loss { color: var(--danger); }
+    .history-status.pending { color: var(--warning); }
+    .expert-grid { display: flex; flex-direction: column; gap: 8px; }
+    .expert-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); }
+    .expert-name { font-size: 12px; font-weight: 800; color: var(--text); }
+    .expert-vote { font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 8px; }
+    .expert-vote.big { background: #dcfce7; color: var(--success); }
+    .expert-vote.small { background: #fee2e2; color: var(--danger); }
+    .expert-conf { font-size: 10px; color: var(--muted); margin-left: 6px; font-weight: 800; }
+    .expert-progress { flex: 1; height: 5px; background: #e2e8f0; border-radius: 99px; margin: 0 8px; overflow: hidden; }
+    .expert-progress-fill { height: 100%; border-radius: 99px; }
+    .settings-form { display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .field input, .field select, .field textarea {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--text); background: #fff; outline: none; width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
+    .field .readonly { background: #f8fafc; color: var(--muted); font-family: monospace; font-size: 12px; }
+    .btn {
+      border: none; border-radius: 14px; padding: 14px; font-weight: 900; font-size: 14px; cursor: pointer; transition: transform 0.15s, opacity 0.15s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,0.25); }
+    .btn-primary:hover { box-shadow: 0 8px 22px rgba(37,99,235,0.32); }
+    .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; gap: 10px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 50;
+    }
+    .nav-btn { flex: 1; background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; transition: color 0.2s; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .tab { display: none; animation: fadeIn 0.4s ease; }
+    .tab.active { display: block; }
+    .message { padding: 12px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-bottom: 14px; }
+    .message.info { background: #eff6ff; color: var(--primary); border: 1px solid rgba(37,99,235,0.15); }
+    .message.warn { background: #fffbeb; color: #b45309; border: 1px solid rgba(245,158,11,0.2); }
+    .message.success { background: #f0fdf4; color: var(--success); border: 1px solid rgba(22,163,74,0.15); }
+    .message.error { background: #fef2f2; color: var(--danger); border: 1px solid rgba(220,38,38,0.15); }
+    .disclaimer { font-size: 10px; color: var(--muted); line-height: 1.5; padding: 10px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); }
+    .loading-shimmer { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 8px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulseWin { 0%,100% { box-shadow: 0 0 0 0 rgba(22,163,74,0.25); } 50% { box-shadow: 0 0 0 16px rgba(22,163,74,0); } }
+    @keyframes pulseLoss { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.25); } 50% { box-shadow: 0 0 0 16px rgba(220,38,38,0); } }
+    .pulse-win { animation: pulseWin 1s ease; }
+    .pulse-loss { animation: pulseLoss 1s ease; }
+    .empty-state { text-align: center; padding: 30px 12px; color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .number-pool { display: flex; gap: 8px; justify-content: center; margin-top: 10px; position: relative; }
+    .number-suggest { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .number-suggest.red { background: var(--danger); }
+    .number-suggest.green { background: var(--success); }
+    .number-suggest.violet { background: var(--violet); }
+    .about-text { font-size: 12px; color: var(--text); line-height: 1.6; }
+    .about-text strong { color: var(--primary); }
+    .about-text ul { margin-left: 18px; margin-top: 8px; }
+    .about-text li { margin-bottom: 4px; }
+    .brain-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .brain-cell { background: #f8fafc; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid var(--border); }
+    .brain-label { display: block; font-size: 9px; color: var(--muted); font-weight: 800; text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.3px; }
+    .brain-value { font-size: 13px; font-weight: 900; color: var(--text); }
+    .brain-value.trending { color: var(--success); }
+    .brain-value.reversal { color: var(--danger); }
+    .brain-value.choppy { color: var(--warning); }
+    .brain-value.neutral { color: var(--primary); }
+    .thought-box { background: #f0f9ff; border: 1px solid rgba(37,99,235,0.12); border-radius: 12px; padding: 12px; }
+    .thought-title { font-size: 11px; font-weight: 900; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .thought-list { font-size: 12px; color: var(--text); line-height: 1.5; }
+    .thought-item { margin-bottom: 4px; padding-left: 14px; position: relative; }
+    .thought-item::before { content: '•'; position: absolute; left: 0; color: var(--primary); font-weight: 900; }
+    .active-model-tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: #e0f2fe; color: var(--primary); margin: 2px; border: 1px solid #bae6fd; }
+    .inactive-model-tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: #f1f5f9; color: var(--muted); margin: 2px; border: 1px solid var(--border); }
+    .trend-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 11px; }
+    .trend-row:last-child { border-bottom: none; }
+    .trend-name { font-weight: 800; color: var(--text); }
+    .trend-stat { font-weight: 900; color: var(--primary); }
+    .cloud-id { font-size: 10px; color: var(--muted); word-break: break-all; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #e2e8f0; border-radius: 99px; transition: 0.2s; }
+    .slider::before { position: absolute; content: ''; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider::before { transform: translateX(20px); }
+    .badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
+    .badge.hot { background: #fee2e2; color: var(--danger); }
+    .badge.cold { background: #dbeafe; color: var(--primary); }
+    .pattern-detector { display:flex; flex-direction:column; gap:8px; font-size:12px; }
+    .pattern-line { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#f8fafc; border-radius:10px; border:1px solid var(--border); }
+    .pattern-line strong { font-weight:900; color: var(--text); }
+    .pattern-line strong.trending { color: var(--success); }
+    .pattern-line strong.reversal { color: var(--danger); }
+    .pattern-line strong.choppy { color: var(--warning); }
+    .pattern-line strong.neutral { color: var(--primary); }
+    .wingo-card { padding: 12px; }
+    .wingo-frame-wrap { position: relative; width: 100%; height: calc(100vh - 220px); min-height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow); }
+    .wingo-frame { width: 100%; height: 100%; border: none; }
+    .wingo-bar { display: flex; gap: 8px; margin-top: 10px; }
+    .wingo-bar .btn { flex: 1; font-size: 12px; padding: 10px; }
+    @media (max-width: 360px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .history-item { grid-template-columns: 1fr 40px 40px 50px; font-size: 11px; }
+      .prediction-result { font-size: 46px; }
+      .wingo-frame-wrap { height: calc(100vh - 200px); min-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">WM</div>
+        <div class="brand-text">
+          <h1>WINGO SUPREME ORACLE</h1>
+          <p>ACHIEVER EDITION · BY GAINEO</p>
+        </div>
+      </div>
+      <div class="header-pills">
+        <div class="pill" id="apiStatusPill"><span class="dot" id="apiDot"></span><span id="apiStatusText">Connecting…</span></div>
+        <div class="pill" id="modePill">30S</div>
+        <div class="pill" id="cloudPill"><span class="dot" id="cloudDot"></span><span id="cloudStatusText">Cloud</span></div>
+        <div class="pill" id="lastResultPill">—</div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="tab-predict" class="tab active">
+        <div class="card" style="animation-delay:0.05s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Select Mode</div>
+          <div class="mode-grid">
+            <button class="mode-btn active" id="btn-30s" onclick="setMode('30S')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 SEC</button>
+            <button class="mode-btn" id="btn-1m" onclick="setMode('1M')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1 MIN</button>
+          </div>
+        </div>
+
+        <div class="card prediction-card" id="predictionCard" style="animation-delay:0.1s">
+          <div class="prediction-label">WINGO SUPREME ORACLE</div>
+          <div class="prediction-period" id="predictionPeriod">—</div>
+          <div class="prediction-result" id="predictionResult">—</div>
+          <div class="prediction-meta">
+            <div class="meta-chip"><span class="label">Confidence</span><span id="confidenceDisplay">—</span></div>
+            <div class="meta-chip"><span class="label">Color</span><span id="colorDisplay">—</span></div>
+            <div class="meta-chip"><span class="label">Wins</span><span id="winsDisplay">0/0</span></div>
+          </div>
+          <div class="number-pool" id="numberPool"></div>
+          <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div>
+          <div class="confidence-text" id="confidenceText">Waiting for history…</div>
+        </div>
+
+        <div class="card" style="animation-delay:0.15s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Timer</div>
+          <div class="timer-ring" id="timerRing" style="--progress:0%"><div class="timer-text" id="timerDisplay">--</div></div>
+          <div class="timer-caption" id="timerCaption">Next draw cycle</div>
+        </div>
+
+        <div class="card" style="animation-delay:0.2s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Stats</div>
+          <div class="stats-grid">
+            <div class="stat-cell"><div class="stat-value win" id="statWins">0</div><div class="stat-label">Wins</div></div>
+            <div class="stat-cell"><div class="stat-value loss" id="statLosses">0</div><div class="stat-label">Losses</div></div>
+            <div class="stat-cell"><div class="stat-value" id="statAccuracy">0%</div><div class="stat-label">Accuracy</div></div>
+            <div class="stat-cell"><div class="stat-value" id="statStreak">0</div><div class="stat-label">Streak</div></div>
+            <div class="stat-cell"><div class="stat-value" id="statConsecLoss">0</div><div class="stat-label">Consec Loss</div></div>
+            <div class="stat-cell"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total</div></div>
+          </div>
+          <div class="target-row">
+            <div class="target-progress"><div class="target-fill" id="targetFill" style="width:0%"></div></div>
+            <div class="target-text" id="targetText">Target: 0/5</div>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:0.23s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>Oracle Brain · Learning</div>
+          <div class="brain-row">
+            <div class="brain-cell"><span class="brain-label">Regime</span><span class="brain-value" id="regimeValue">—</span></div>
+            <div class="brain-cell"><span class="brain-label">Active Models</span><span class="brain-value" id="activeModelsValue">—</span></div>
+            <div class="brain-cell"><span class="brain-label">Avg Model Acc</span><span class="brain-value" id="avgModelAccValue">—</span></div>
+          </div>
+          <div class="thought-box">
+            <div class="thought-title">🧠 Latest Thought</div>
+            <div class="thought-list" id="thoughtList"><div class="empty-state">Waiting for first prediction…</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:0.24s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Pattern Detector</div>
+          <div class="pattern-detector" id="patternDetector">Waiting for first prediction…</div>
+        </div>
+
+        <div class="card" style="animation-delay:0.25s">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Live History</div>
+          <div class="history-list" id="liveHistoryList"><div class="empty-state">No live history yet.</div></div>
+        </div>
+
+        <div class="btn-row" id="controlButtons">
+          <button class="btn btn-primary btn-block" id="startBtn" onclick="startPrediction()">Start Prediction</button>
+        </div>
+        <div id="corsMessage" class="message warn hidden"></div>
+        <div id="targetMessage" class="message success hidden"></div>
+      </section>
+
+      <section id="tab-history" class="tab">
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Prediction History</div>
+          <div class="history-list" id="predictionHistoryList"><div class="empty-state">No predictions yet.</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Archived History</div>
+          <div class="history-list" id="archiveHistoryList"><div class="empty-state">No archived history.</div></div>
+        </div>
+      </section>
+
+      <section id="tab-wingo" class="tab">
+        <div class="card wingo-card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>WINGO</div>
+          <div class="wingo-frame-wrap">
+            <iframe id="wingoFrame" class="wingo-frame" src="https://dhani11.com/register?inviteCode=2A5BHHN&amp;from=web" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation" allow="fullscreen" loading="lazy"></iframe>
+          </div>
+          <div class="wingo-bar">
+            <a class="btn btn-secondary btn-block" href="https://dhani11.com/register?inviteCode=2A5BHHN&amp;from=web" target="_blank">Open Externally</a>
+            <button class="btn btn-primary btn-block" onclick="document.getElementById('wingoFrame').src = document.getElementById('wingoFrame').src">Reload</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-experts" class="tab">
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Expert Signals</div>
+          <div id="expertMessage" class="message info">Run a prediction to see expert signals.</div>
+          <div class="expert-grid" id="expertGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Model Weights</div>
+          <div id="activeModelsGrid" style="margin-bottom:10px"></div>
+          <div class="expert-grid" id="weightsGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Global Trends</div>
+          <div id="globalTrendsMessage" class="message info">Cloud trend learning appears here.</div>
+          <div id="globalTrendsGrid" class="expert-grid"></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab">
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</div>
+          <div class="settings-form">
+            <div class="field">
+              <label for="targetWins">Target Wins</label>
+              <input type="number" id="targetWins" min="1" max="100" value="5" onchange="updateSetting('targetWins', this.value)">
+            </div>
+            <div class="field">
+              <label for="pollSeconds">API Poll Interval (seconds)</label>
+              <select id="pollSeconds" onchange="updateSetting('pollSeconds', this.value)">
+                <option value="1">1 second</option>
+                <option value="1.5">1.5 seconds</option>
+                <option value="2" selected>2 seconds</option>
+                <option value="3">3 seconds</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="proxyPrefix">Proxy Prefix (optional, for CORS)</label>
+              <input type="text" id="proxyPrefix" placeholder="https://corsproxy.io/?" onchange="updateSetting('proxyPrefix', this.value)">
+            </div>
+            <div class="field">
+              <label for="firebaseUrl">Firebase Database URL</label>
+              <input type="text" id="firebaseUrl" onchange="updateSetting('firebaseUrl', this.value)">
+            </div>
+            <div class="field">
+              <label for="userId">Your User ID (per-user data)</label>
+              <input type="text" id="userId" class="readonly" readonly>
+              <div class="cloud-id">This keeps your data separate from every other user.</div>
+            </div>
+            <div class="switch-row">
+              <div>
+                <label style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;">Cloud Sync</label>
+                <div class="cloud-id">Sync stats, weights & logs to your cloud slot.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cloudSync" onchange="updateSetting('cloudSync', this.checked)">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <div>
+                <label style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;">Contribute Trends</label>
+                <div class="cloud-id">Anonymously share pattern outcomes to the global AI learning layer.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="contributeTrends" onchange="updateSetting('contributeTrends', this.checked)">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="historyLimit">Max Archived History (per mode)</label>
+              <input type="number" id="historyLimit" min="100" max="2000" value="500" onchange="updateSetting('historyLimit', this.value)">
+            </div>
+            <div class="field">
+              <label for="logLimit">Max Prediction Log</label>
+              <input type="number" id="logLimit" min="50" max="1000" value="300" onchange="updateSetting('logLimit', this.value)">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-block" onclick="resetStats()">Reset Stats</button>
+              <button class="btn btn-danger btn-block" onclick="clearAllData()">Clear Data</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>About & Disclaimer</div>
+          <div class="about-text">
+            <p><strong>WINGO MASTER ORACLE</strong> is a free, open analytical predictor for WinGo 30-second and 1-minute modes. It fetches live API history, archives it locally and in your personal cloud slot, and runs an ensemble of adaptive experts to forecast the next BIG/SMALL result.</p>
+            <ul>
+              <li>There is <strong>no 100% guarantee</strong> — WinGo may be random or server-controlled.</li>
+              <li>Never risk more than you can afford to lose.</li>
+              <li>Use the prediction as a decision aid, not financial advice.</li>
+            </ul>
+          </div>
+          <div class="disclaimer" style="margin-top:12px">Created by GAINEO · Free Open Access · No login, no payment, no admin approval · Per-user cloud data.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('predict')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Predict
+      </button>
+      <button class="nav-btn" onclick="switchTab('history')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>History
+      </button>
+      <button class="nav-btn" onclick="switchTab('wingo')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>WINGO
+      </button>
+      <button class="nav-btn" onclick="switchTab('experts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Experts
+      </button>
+      <button class="nav-btn" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings
+      </button>
+    </nav>
+  </div>
+
+  <script>
+/**
+ * WINGO SUPREME ORACLE · ACHIEVER EDITION
+ * The most advanced free, open, adaptive WinGo predictor for 30S and 1M.
+ * No login, no payment, no admin approval.
+ * Personal per-user Firebase cloud slot + global trend learning layer.
+ * 30+ sub-models, meta-oracle, confidence sharpening, pattern memory, drift detection.
+ */
+
+const CONFIG = {
+  modes: {
+    '30S': 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    '1M': 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json'
+  },
+  periodFields: ['issueNumber','issue','period','expect','gameIssue','drawIssue','tradeNo','roundId','issueId','orderNumber','lotteryNumber','gameNumber'],
+  numberFields: ['number','openCode','result','code','num','openNumber','premium','sum','value','openResult','winNumber','lotteryNumber','resultCode','drawNumber','res'],
+  bigNumbers: [5,6,7,8,9],
+  smallNumbers: [0,1,2,3,4],
+  colorMap: {0:'VIOLET',1:'GREEN',2:'RED',3:'GREEN',4:'RED',5:'VIOLET',6:'RED',7:'GREEN',8:'RED',9:'GREEN'}
+};
+
+const FIREBASE_DB = 'https://daddy-s-home-cddf1-default-rtdb.firebaseio.com/';
+
+const DEFAULTS = {
+  mode: '30S',
+  pollSeconds: 2,
+  targetWins: 5,
+  historyLimit: 500,
+  logLimit: 300,
+  proxyPrefix: '',
+  firebaseUrl: FIREBASE_DB,
+  cloudSync: false,
+  contributeTrends: false
+};
+
+const DEFAULT_WEIGHTS = {
+  santoryuSDD: 1,
+  patternMatrix: 1.2,
+  frequencyEnma: 1,
+  markovTransition: 1,
+  rdnSha256: 1.1,
+  temporalBayesian: 1,
+  fusionUltra: 1.2,
+  neuralHashTensor: 0.9,
+  v15Trend: 1,
+  rdx10: 1,
+  hexCalibration: 1,
+  dhaniPatternBank: 0.8,
+  silentAI: 1,
+  roadPattern: 1,
+  yadavPatternEngine: 1,
+  yadavStreakEngine: 1,
+  yantraTrend: 0.9,
+  guruPrime: 0.8,
+  guruSuruEnsemble: 1.1,
+  fusionPatternEngine: 1.2,
+  zlrMomentum: 1,
+  blockRhythm: 0.9,
+  globalTrendModel: 0.6,
+  dynamicPatternMemory: 1.1,
+  distributionDrift: 1,
+  recencyWeighted: 1,
+  entropyBreaker: 0.9,
+  secondOrderMarkov: 1,
+  metaOracle: 1.2,
+  confidenceSharpening: 1.1
+};
+
+const FUSION_PATTERNS = [
+  {name:'Single Trend', seq:['BIG','SMALL','BIG','SMALL','BIG'], weight:15, next:'SMALL'},
+  {name:'Double Trend', seq:['SMALL','SMALL','BIG','BIG','SMALL','SMALL'], weight:20, next:'BIG'},
+  {name:'Triple Trend', seq:['BIG','BIG','BIG','SMALL','SMALL','SMALL'], weight:-25, next:'BIG'},
+  {name:'Quadra Trend', seq:['SMALL','SMALL','SMALL','SMALL','BIG','BIG','BIG','BIG'], weight:30, next:'SMALL'},
+  {name:'Long Trend', seq:['SMALL','SMALL','SMALL','SMALL','SMALL'], weight:40, next:'BIG'},
+  {name:'Extreme Long BIG', seq:['BIG','BIG','BIG','BIG','BIG','BIG'], weight:-55, next:'SMALL'},
+  {name:'Extreme Long SMALL', seq:['SMALL','SMALL','SMALL','SMALL','SMALL','SMALL'], weight:55, next:'BIG'},
+  {name:'ZigZag', seq:['BIG','SMALL','BIG','SMALL'], weight:18, next:'BIG'},
+  {name:'Reverse ZigZag', seq:['SMALL','BIG','SMALL','BIG'], weight:-18, next:'SMALL'},
+  {name:'Snap Reversal', seq:['BIG','BIG','BIG','BIG','BIG','SMALL'], weight:-50, next:'SMALL'},
+  {name:'Snap Recovery', seq:['SMALL','SMALL','SMALL','SMALL','SMALL','BIG'], weight:50, next:'BIG'},
+  {name:'Trap BIG', seq:['BIG','BIG','SMALL','BIG','SMALL'], weight:-35, next:'SMALL'},
+  {name:'Trap SMALL', seq:['SMALL','SMALL','BIG','SMALL','BIG'], weight:35, next:'BIG'},
+  {name:'Momentum BIG', seq:['BIG','BIG','BIG','SMALL','BIG','BIG'], weight:25, next:'BIG'},
+  {name:'Momentum SMALL', seq:['SMALL','SMALL','SMALL','BIG','SMALL','SMALL'], weight:-25, next:'SMALL'},
+  {name:'Diamond', seq:['BIG','SMALL','SMALL','BIG'], weight:20, next:'SMALL'},
+  {name:'Reverse Diamond', seq:['SMALL','BIG','BIG','SMALL'], weight:-20, next:'BIG'},
+  {name:'Wave BIG', seq:['BIG','BIG','SMALL','SMALL','BIG'], weight:22, next:'BIG'},
+  {name:'Wave SMALL', seq:['SMALL','SMALL','BIG','BIG','SMALL'], weight:-22, next:'SMALL'},
+  {name:'Pressure Reverse', seq:['SMALL','SMALL','SMALL','SMALL','BIG','SMALL'], weight:45, next:'BIG'},
+  {name:'Mega Trap BIG', seq:['BIG','BIG','BIG','SMALL','BIG','BIG','SMALL'], weight:-60, next:'SMALL'},
+  {name:'Mega Trap SMALL', seq:['SMALL','SMALL','SMALL','BIG','SMALL','SMALL','BIG'], weight:60, next:'BIG'},
+  {name:'Climb BIG', seq:['BIG','SMALL','BIG','BIG','SMALL','BIG'], weight:24, next:'BIG'},
+  {name:'Climb SMALL', seq:['SMALL','BIG','SMALL','SMALL','BIG','SMALL'], weight:-24, next:'SMALL'}
+];
+
+const GURU_SURU_PATTERNS = [
+  {name:'5 BIG Run', re: /^BIG{5,}/, next:'SMALL', conf:0.95},
+  {name:'5 SMALL Run', re: /^SMALL{5,}/, next:'BIG', conf:0.95},
+  {name:'ZigZag BIG Start', re: /^BIGSMALLBIGSMALLBIG$/, next:'SMALL', conf:0.9},
+  {name:'ZigZag SMALL Start', re: /^SMALLBIGSMALLBIGSMALL$/, next:'BIG', conf:0.9},
+  {name:'3 BIG Snap', re: /^BIGBIGBIGSMALL$/, next:'SMALL', conf:0.85},
+  {name:'3 SMALL Snap', re: /^SMALLSMALLSMALLBIG$/, next:'BIG', conf:0.85},
+  {name:'Double BIG', re: /^BIGBIG$/, next:'BIG', conf:0.65},
+  {name:'Double SMALL', re: /^SMALLSMALL$/, next:'SMALL', conf:0.65}
+];
+
+const DHANI_BANK = [
+  {seq:['BIG','BIG','SMALL','SMALL'], next:'BIG', weight:0.5},
+  {seq:['SMALL','SMALL','BIG','BIG'], next:'SMALL', weight:0.5},
+  {seq:['BIG','SMALL','SMALL','BIG'], next:'BIG', weight:0.4},
+  {seq:['SMALL','BIG','BIG','SMALL'], next:'SMALL', weight:0.4},
+  {seq:['BIG','SMALL','BIG','SMALL'], next:'SMALL', weight:0.4},
+  {seq:['SMALL','BIG','SMALL','BIG'], next:'BIG', weight:0.4},
+  {seq:['BIG','BIG','SMALL','BIG'], next:'BIG', weight:0.35},
+  {seq:['SMALL','SMALL','BIG','SMALL'], next:'SMALL', weight:0.35}
+];
+
+const BLOCK_PATTERNS = [
+  {seq:['BIG','SMALL'], next:'BIG', weight:0.3},
+  {seq:['SMALL','BIG'], next:'SMALL', weight:0.3},
+  {seq:['BIG','BIG','SMALL'], next:'SMALL', weight:0.4},
+  {seq:['SMALL','SMALL','BIG'], next:'BIG', weight:0.4},
+  {seq:['BIG','SMALL','SMALL'], next:'BIG', weight:0.35},
+  {seq:['SMALL','BIG','BIG'], next:'SMALL', weight:0.35},
+  {seq:['BIG','SMALL','BIG'], next:'SMALL', weight:0.35},
+  {seq:['SMALL','BIG','SMALL'], next:'BIG', weight:0.35}
+];
+
+const YANTRA_TEMPLATES = [
+  {name:'zigzag', test: s => s.length>=5 && s.slice(0,5).every((v,i,a)=>i===0||v!==a[i-1]), nextFn: s => s[0], conf:0.9},
+  {name:'doubleDouble', test: s => s.length>=4 && s[0]===s[1] && s[2]===s[3] && s[1]!==s[2], nextFn: s => s[0]===s[1] ? flipSide(s[0]) : s[0], conf:0.85},
+  {name:'trend3', test: s => s.length>=3 && s[0]===s[1] && s[1]===s[2], nextFn: s => flipSide(s[0]), conf:0.7},
+  {name:'breakAfterDouble', test: s => s.length>=3 && s[0]===s[1] && s[2]!==s[1], nextFn: s => s[2], conf:0.65}
+];
+
+let state = {};
+let pollTimer = null;
+let fbSyncTimer = null;
+
+function generateUserId() {
+  const ts = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 10);
+  return 'wm_' + ts + '_' + rand;
+}
+
+function getUserId() {
+  let uid = localStorage.getItem('wm_userId');
+  if (!uid) { uid = generateUserId(); localStorage.setItem('wm_userId', uid); }
+  return uid;
+}
+
+function fbUserPath(mode) {
+  return `${state.firebaseUrl || FIREBASE_DB}users/${getUserId()}/${mode}.json`;
+}
+
+function fbProfilePath() {
+  return `${state.firebaseUrl || FIREBASE_DB}users/${getUserId()}/profile.json`;
+}
+
+function fbGlobalTrendsPath(mode) {
+  return `${state.firebaseUrl || FIREBASE_DB}trends/${mode}.json`;
+}
+
+function fbPublishPatternPath(mode, pattern) {
+  const key = String(pattern).replace(/[^a-zA-Z0-9]/g, '_').substring(0, 48);
+  return `${state.firebaseUrl || FIREBASE_DB}trends/${mode}/patterns/${key}.json`;
+}
+
+async function fbLoadUserData() {
+  if (!state.cloudSync) return;
+  try {
+    const [r30, r1m] = await Promise.all([
+      fetch(fbUserPath('30S'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(fbUserPath('1M'), { cache: 'no-store' }). then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if (r30 || r1m) updateCloudPill('syncing');
+    for (const mode of ['30S','1M']) {
+      const cloud = mode === '30S' ? r30 : r1m;
+      if (!cloud) continue;
+      const localStats = loadJSON('wingo_stats_' + mode, {wins:0, losses:0, accuracy:0, streak:0, consecutiveLosses:0});
+      const cloudStats = cloud.stats || localStats;
+      const mergedStats = (cloudStats.wins + cloudStats.losses) > (localStats.wins + localStats.losses) ? cloudStats : localStats;
+      saveJSON('wingo_stats_' + mode, mergedStats);
+      if (cloud.weights) saveJSON('wingo_weights_' + mode, mergeWeights(loadJSON('wingo_weights_' + mode, DEFAULT_WEIGHTS), cloud.weights));
+      if (cloud.inversions) saveJSON('wingo_inversions_' + mode, cloud.inversions);
+      if (cloud.modelStats) saveJSON('wingo_modelStats_' + mode, cloud.modelStats);
+      if (cloud.expertStats) saveJSON('wingo_expertStats_' + mode, cloud.expertStats);
+      if (cloud.logs) saveJSON('wingo_logs_' + mode, cloud.logs.slice(0, state.logLimit));
+      if (cloud.archive) {
+        const localArchive = loadJSON('wingo_archive_' + mode, []);
+        const merged = mergeRecords(localArchive, cloud.archive.slice(0, 200));
+        saveJSON('wingo_archive_' + mode, merged.slice(0, state.historyLimit));
+      }
+    }
+    updateCloudPill('online');
+  } catch (e) {
+    updateCloudPill('offline');
+  }
+}
+
+function mergeWeights(a, b) {
+  const out = { ...a };
+  for (const k of Object.keys(b)) { if (out[k] !== undefined) out[k] = (out[k] + b[k]) / 2; }
+  return out;
+}
+
+function mergeRecords(local, cloud) {
+  const map = new Map();
+  [...local, ...cloud].forEach(r => { if (!map.has(r.period)) map.set(r.period, r); });
+  return Array.from(map.values()).sort((a, b) => comparePeriods(a.period, b.period));
+}
+
+let fbDirty = false;
+function fbMarkDirty() { fbDirty = true; }
+
+async function fbSaveUserData() {
+  if (!state.cloudSync || !fbDirty) return;
+  fbDirty = false;
+  try {
+    updateCloudPill('syncing');
+    for (const mode of ['30S','1M']) {
+      const payload = {
+        stats: loadJSON('wingo_stats_' + mode, {wins:0, losses:0, accuracy:0, streak:0, consecutiveLosses:0}),
+        weights: loadJSON('wingo_weights_' + mode, DEFAULT_WEIGHTS),
+        inversions: loadJSON('wingo_inversions_' + mode, {}),
+        modelStats: loadJSON('wingo_modelStats_' + mode, {}),
+        expertStats: loadJSON('wingo_expertStats_' + mode, {}),
+        logs: loadJSON('wingo_logs_' + mode, []).slice(0, state.logLimit),
+        archive: loadJSON('wingo_archive_' + mode, []).slice(0, 100),
+        lastUpdated: Date.now()
+      };
+      await fetch(fbUserPath(mode), { method: 'PUT', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } });
+    }
+    await fetch(fbProfilePath(), { method: 'PUT', body: JSON.stringify({ userId: getUserId(), lastActive: Date.now() }), headers: { 'Content-Type': 'application/json' } });
+    updateCloudPill('online');
+  } catch (e) {
+    updateCloudPill('offline');
+  }
+}
+
+async function fbSyncGlobalTrends() {
+  try {
+    const res = await fetch(fbGlobalTrendsPath(state.mode), { cache: 'no-store' }).catch(() => null);
+    if (!res || !res.ok) return;
+    state.globalTrends = await res.json() || {};
+  } catch (e) { state.globalTrends = {}; }
+}
+
+async function fbPublishPatternTrend(pattern, predicted, actual) {
+  if (!state.contributeTrends || !pattern) return;
+  try {
+    const isWin = predicted === actual;
+    const path = fbPublishPatternPath(state.mode, pattern);
+    await fetch(path, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        wins: isWin ? 1 : 0,
+        losses: isWin ? 0 : 1,
+        total: 1,
+        lastUpdated: Date.now()
+      }),
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch (e) {}
+}
+
+function updateCloudPill(status) {
+  if (typeof state !== 'undefined' && state) state.cloudStatus = status;
+  const pill = document.getElementById('cloudPill');
+  const dot = document.getElementById('cloudDot');
+  const text = document.getElementById('cloudStatusText');
+  if (!pill || !dot || !text) return;
+  pill.className = 'pill cloud' + (status === 'offline' ? ' off' : '');
+  dot.className = 'dot cloud' + (status === 'offline' ? ' off' : '');
+  text.textContent = status === 'online' ? 'Cloud' : (status === 'syncing' ? 'Sync' : 'Cloud Off');
+}
+
+function init() {
+  const settings = loadJSON('wingo_settings', DEFAULTS);
+  state = {
+    mode: settings.mode || DEFAULTS.mode,
+    pollSeconds: parseFloat(settings.pollSeconds) || DEFAULTS.pollSeconds,
+    targetWins: parseInt(settings.targetWins) || DEFAULTS.targetWins,
+    historyLimit: parseInt(settings.historyLimit) || DEFAULTS.historyLimit,
+    logLimit: parseInt(settings.logLimit) || DEFAULTS.logLimit,
+    proxyPrefix: settings.proxyPrefix || DEFAULTS.proxyPrefix,
+    firebaseUrl: settings.firebaseUrl || DEFAULTS.firebaseUrl || FIREBASE_DB,
+    cloudSync: settings.cloudSync === true,
+    contributeTrends: settings.contributeTrends === true,
+    running: true,
+    targetReached: false,
+    apiStatus: 'connecting',
+    cloudStatus: 'offline',
+    lastPeriod: null,
+    prediction: null,
+    history: [],
+    archive: [],
+    logs: [],
+    globalTrends: {},
+    stats: loadJSON('wingo_stats_' + (settings.mode || DEFAULTS.mode), {wins:0, losses:0, accuracy:0, streak:0, consecutiveLosses:0}),
+    weights: loadJSON('wingo_weights_' + (settings.mode || DEFAULTS.mode), DEFAULT_WEIGHTS),
+    inversions: loadJSON('wingo_inversions_' + (settings.mode || DEFAULTS.mode), {}),
+    modelStats: loadJSON('wingo_modelStats_' + (settings.mode || DEFAULTS.mode), {}),
+    expertStats: loadJSON('wingo_expertStats_' + (settings.mode || DEFAULTS.mode), {}),
+    regime: 'neutral',
+    activeModels: Object.keys(DEFAULT_WEIGHTS),
+    backtestCounter: 0,
+    timer: 0,
+    maxTimer: 30
+  };
+  loadArchive();
+  loadLogs();
+  applySettingsUI();
+  render();
+  switchTab('predict');
+  startPolling();
+  fbLoadUserData().then(() => {
+    loadArchive();
+    loadLogs();
+    fbSyncGlobalTrends();
+    applySettingsUI();
+    render();
+    setInterval(fbSaveUserData, 10000);
+    setInterval(fbSyncGlobalTrends, 30000);
+  });
+}
+
+function loadArchive() {
+  state.archive = loadJSON('wingo_archive_' + state.mode, []);
+  sortArchive();
+  state.history = state.archive.slice();
+}
+
+function loadLogs() {
+  state.logs = loadJSON('wingo_logs_' + state.mode, []);
+}
+
+function saveArchive() {
+  const capped = state.archive.slice(0, state.historyLimit);
+  saveJSON('wingo_archive_' + state.mode, capped);
+  fbMarkDirty();
+}
+
+function saveLogs() {
+  const capped = state.logs.slice(0, state.logLimit);
+  saveJSON('wingo_logs_' + state.mode, capped);
+  fbMarkDirty();
+}
+
+function saveStats() {
+  saveJSON('wingo_stats_' + state.mode, state.stats);
+  fbMarkDirty();
+}
+
+function saveWeights() {
+  saveJSON('wingo_weights_' + state.mode, state.weights);
+  saveJSON('wingo_inversions_' + state.mode, state.inversions);
+  fbMarkDirty();
+}
+
+function saveLearning() {
+  saveWeights();
+  saveJSON('wingo_modelStats_' + state.mode, state.modelStats);
+  saveJSON('wingo_expertStats_' + state.mode, state.expertStats);
+  fbMarkDirty();
+}
+
+function saveSettings() {
+  saveJSON('wingo_settings', {
+    mode: state.mode,
+    pollSeconds: state.pollSeconds,
+    targetWins: state.targetWins,
+    historyLimit: state.historyLimit,
+    logLimit: state.logLimit,
+    proxyPrefix: state.proxyPrefix,
+    firebaseUrl: state.firebaseUrl,
+    cloudSync: state.cloudSync,
+    contributeTrends: state.contributeTrends
+  });
+}
+
+function loadJSON(key, def) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : def; } catch (e) { return def; }
+}
+
+function saveJSON(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+}
+
+function getBigSmall(n) { return n >= 5 ? 'BIG' : 'SMALL'; }
+function getColor(n) { return CONFIG.colorMap[n] || 'RED'; }
+function getPrimaryColorClass(n) { return n === 0 || n === 5 ? 'violet' : (n % 2 === 1 ? 'green' : 'red'); }
+function getOppositeNumbers(side) { return side === 'BIG' ? CONFIG.smallNumbers : CONFIG.bigNumbers; }
+function flipSide(s) { return s === 'BIG' ? 'SMALL' : 'BIG'; }
+function shortPeriod(p) { const s = String(p); return s.length > 3 ? s.slice(-3) : s; }
+function average(arr) { return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 5; }
+
+function getField(obj, keys) {
+  if (!obj) return null;
+  for (const k of keys) {
+    if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
+  }
+  return null;
+}
+
+function normalizeRecords(list) {
+  if (!Array.isArray(list)) return [];
+  const map = new Map();
+  list.forEach(item => {
+    const period = String(getField(item, CONFIG.periodFields) || '');
+    const numRaw = getField(item, CONFIG.numberFields);
+    const num = parseInt(numRaw, 10);
+    if (!period || isNaN(num)) return;
+    map.set(period, { period, number: num, bigSmall: getBigSmall(num), color: getColor(num) });
+  });
+  return Array.from(map.values());
+}
+
+function sortArchive() {
+  state.archive.sort((a, b) => comparePeriods(a.period, b.period));
+}
+
+function comparePeriods(a, b) {
+  try { return Number(BigInt(b) - BigInt(a)); } catch (e) {}
+  return String(b).localeCompare(String(a));
+}
+
+function getNextPeriod(current) {
+  if (!current) return null;
+  try { return (BigInt(current) + 1n).toString(); } catch (e) {}
+  return null;
+}
+
+function capArchive() {
+  if (state.archive.length > state.historyLimit) state.archive = state.archive.slice(0, state.historyLimit);
+}
+
+function mergeHistory(records) {
+  let changed = false;
+  records.forEach(r => {
+    if (!state.archive.find(x => x.period === r.period)) {
+      state.archive.push(r);
+      changed = true;
+    }
+  });
+  if (changed) {
+    sortArchive();
+    capArchive();
+    saveArchive();
+  }
+  state.history = state.archive.slice();
+  return changed;
+}
+
+async function fetchHistory(mode) {
+  const base = CONFIG.modes[mode];
+  const url = state.proxyPrefix ? (state.proxyPrefix + encodeURIComponent(base)) : base;
+  const ts = Date.now();
+  let result = null;
+
+  const tryGet = async (full) => {
+    const res = await fetch(full, { method: 'GET', cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    return normalizeRecords((json && json.data && json.data.list) || json);
+  };
+
+  const tryPost = async (full, body, type) => {
+    const headers = { 'Accept': 'application/json' };
+    if (type === 'json') headers['Content-Type'] = 'application/json';
+    else headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    const res = await fetch(full, { method: 'POST', headers, body, cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    return normalizeRecords((json && json.data && json.data.list) || json);
+  };
+
+  try { result = await tryGet(url + '?_=' + ts); } catch (e) {}
+  if (!result || !result.length) {
+    try { result = await tryGet(url + '?pageSize=100&pageNo=1&typeId=1&_=' + ts); } catch (e) {}
+  }
+  if (!result || !result.length) {
+    try { result = await tryPost(url + '?_=' + ts, JSON.stringify({ typeId: 1, pageSize: 100, pageNo: 1 }), 'json'); } catch (e) {}
+  }
+  if (!result || !result.length) {
+    try { result = await tryPost(url + '?_=' + ts, 'typeId=1&pageSize=100&pageNo=1', 'form'); } catch (e) {}
+  }
+  return result;
+}
+
+function startPolling() {
+  stopPolling();
+  tick();
+  pollTimer = setInterval(tick, Math.max(500, state.pollSeconds * 1000));
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+async function tick() {
+  updateTimer();
+  let records = null;
+  try { records = await fetchHistory(state.mode); } catch (e) {}
+  if (records && records.length) {
+    state.apiStatus = 'live';
+    mergeHistory(records);
+    const latest = state.history[0];
+    if (latest && latest.period !== state.lastPeriod) {
+      state.lastPeriod = latest.period;
+      verifyPending();
+      if (state.running && !state.targetReached) predictNext(true);
+    }
+  } else {
+    state.apiStatus = state.archive.length ? 'local' : 'offline';
+  }
+  render();
+}
+
+function updateTimer() {
+  const now = new Date();
+  const s = now.getSeconds();
+  const ms = now.getMilliseconds();
+  let total, rem;
+  if (state.mode === '30S') {
+    total = 30;
+    rem = s < 30 ? 30 - s - ms / 1000 : 60 - s - ms / 1000;
+  } else {
+    total = 60;
+    rem = 60 - s - ms / 1000;
+  }
+  state.timer = Math.max(0, rem);
+  state.maxTimer = total;
+}
+
+function startPrediction() {
+  state.running = true;
+  state.targetReached = false;
+  state.stats.consecutiveLosses = 0;
+  saveStats();
+  predictNext(false);
+  render();
+}
+
+function stopPrediction() {
+  state.running = false;
+  render();
+}
+
+function resetAfterTarget() {
+  state.targetReached = false;
+  state.running = true;
+  predictNext(false);
+  render();
+}
+
+function predictNext(auto) {
+  if (!state.history.length) return;
+  const latest = state.history[0];
+  const nextPeriod = getNextPeriod(latest.period);
+  if (!nextPeriod) return;
+  runBacktest();
+  const result = ensemblePredict(state.history, nextPeriod, state.stats.consecutiveLosses);
+  state.prediction = {
+    period: nextPeriod,
+    side: result.side,
+    confidence: result.confidence,
+    numbers: result.numbers,
+    color: result.color,
+    status: 'PENDING',
+    createdAt: Date.now(),
+    subVotes: result.subVotes,
+    experts: result.experts,
+    reason: result.reason,
+    thoughts: result.thoughts,
+    regime: result.regime,
+    activeModels: result.activeModels,
+    matchedPattern: result.matchedPattern
+  };
+  state.logs.unshift({ ...state.prediction });
+  capLogs();
+  saveLogs();
+  render();
+}
+
+function capLogs() {
+  if (state.logs.length > state.logLimit) state.logs = state.logs.slice(0, state.logLimit);
+}
+
+function verifyPending() {
+  if (!state.logs.length) return;
+  const periodMap = new Map(state.history.map(r => [r.period, r]));
+  let changed = false;
+  state.logs.forEach(log => {
+    if (log.status !== 'PENDING') return;
+    const actual = periodMap.get(log.period);
+    if (!actual) return;
+    const isWin = actual.bigSmall === log.side;
+    log.status = isWin ? 'WIN' : 'LOSS';
+    log.actual = actual.number;
+    log.actualSide = actual.bigSmall;
+    if (isWin) {
+      state.stats.wins++;
+      state.stats.consecutiveLosses = 0;
+      state.stats.streak = Math.max(0, (state.stats.streak || 0) + 1);
+    } else {
+      state.stats.losses++;
+      state.stats.consecutiveLosses = (state.stats.consecutiveLosses || 0) + 1;
+      state.stats.streak = 0;
+    }
+    const total = state.stats.wins + state.stats.losses;
+    state.stats.accuracy = total ? Math.round((state.stats.wins / total) * 100) : 0;
+    updateLearning(actual.bigSmall, log.subVotes || {}, log.experts || {}, log.matchedPattern);
+    fbPublishPatternTrend(log.matchedPattern, log.side, actual.bigSmall);
+    changed = true;
+  });
+  if (changed) {
+    saveLogs();
+    saveStats();
+    checkTarget();
+    render();
+  }
+}
+
+function checkTarget() {
+  if (state.stats.wins >= state.targetWins && !state.targetReached) {
+    state.targetReached = true;
+    state.running = false;
+  }
+}
+
+function updateLearning(actualSide, subVotes, experts, matchedPattern) {
+  let changed = false;
+  for (const name of Object.keys(DEFAULT_WEIGHTS)) {
+    const vote = subVotes[name];
+    if (!vote) continue;
+    let w = state.weights[name] || 1;
+    if (vote.side === actualSide) w = Math.min(5, w + 0.12);
+    else w = Math.max(0.2, w - 0.08);
+    state.weights[name] = w;
+    changed = true;
+    const ms = state.modelStats[name] || { correct: 0, total: 0, invCorrect: 0, invTotal: 0, last10: [] };
+    ms.total++; if (vote.side === actualSide) ms.correct++;
+    ms.invTotal++; if (flipSide(vote.side) === actualSide) ms.invCorrect++;
+    ms.last10.push(vote.side === actualSide ? 1 : 0);
+    if (ms.last10.length > 10) ms.last10.shift();
+    ms.accuracy = ms.total ? Math.round((ms.correct / ms.total) * 100) : 0;
+    ms.invAccuracy = ms.invTotal ? Math.round((ms.invCorrect / ms.invTotal) * 100) : 0;
+    state.modelStats[name] = ms;
+    if (ms.total >= 6 && ms.invAccuracy > ms.accuracy + 10 && ms.invAccuracy > 55) state.inversions[name] = true;
+    else if (ms.total >= 6 && ms.accuracy > ms.invAccuracy) state.inversions[name] = false;
+  }
+  for (const name of Object.keys(experts || {})) {
+    const e = experts[name]; if (!e) continue;
+    const es = state.expertStats[name] || { correct: 0, total: 0, last10: [] };
+    es.total++; if (e.side === actualSide) es.correct++;
+    es.last10.push(e.side === actualSide ? 1 : 0);
+    if (es.last10.length > 10) es.last10.shift();
+    es.accuracy = es.total ? Math.round((es.correct / es.total) * 100) : 0;
+    state.expertStats[name] = es;
+  }
+  if (matchedPattern) {
+    const ps = state.modelStats.patternMatched || { correct: 0, total: 0 };
+    ps.total++; if (state.prediction && state.prediction.side === actualSide) ps.correct++;
+    state.modelStats.patternMatched = ps;
+  }
+  if (changed) saveLearning();
+}
+
+function runBacktest() {
+  if (!state.archive || state.archive.length < 40) return;
+  state.backtestCounter++;
+  if (state.backtestCounter % 3 !== 0) return;
+  const windowSize = state.mode === '30S' ? 18 : 30;
+  const scores = {};
+  for (const name of Object.keys(DEFAULT_WEIGHTS)) scores[name] = { correct: 0, inv: 0, total: 0 };
+  for (let i = 0; i < windowSize && i < state.archive.length - 5; i++) {
+    const actual = state.archive[i].bigSmall;
+    const period = state.archive[i].period;
+    const hist = state.archive.slice(i + 1, i + 61);
+    const feats = extractFeatures(hist, state.mode);
+    const votes = runSubModels(feats, period, state.stats.consecutiveLosses);
+    for (const name of Object.keys(votes)) {
+      scores[name].total++;
+      if (votes[name].side === actual) scores[name].correct++;
+      if (flipSide(votes[name].side) === actual) scores[name].inv++;
+    }
+  }
+  let changed = false;
+  for (const name of Object.keys(scores)) {
+    const s = scores[name]; if (!s.total) continue;
+    const acc = s.correct / s.total;
+    const invAcc = s.inv / s.total;
+    let w = state.weights[name] || 1;
+    if (acc > 0.6) w = Math.min(5, w + 0.1);
+    else if (acc < 0.45) w = Math.max(0.2, w - 0.05);
+    state.weights[name] = w;
+    if (invAcc > acc + 0.12 && invAcc > 0.55) state.inversions[name] = true;
+    else state.inversions[name] = false;
+    changed = true;
+  }
+  if (changed) saveLearning();
+}
+
+function extractFeatures(history, mode) {
+  const nums = history.slice(0, 120).map(r => r.number);
+  const sides = history.slice(0, 120).map(r => r.bigSmall);
+  const streak = computeStreak(sides);
+  const prevStreak = computePrevStreak(sides);
+  const correctionCount = computeCorrectionCount(sides, streak, prevStreak);
+  const hot = heatMap(nums);
+  const patternMemory5 = findPatternMemory(history, 5);
+  const patternMemory6 = findPatternMemory(history, 6);
+  const avg10 = average(nums.slice(0, 10));
+  const big10 = sides.slice(0, 10).filter(s => s === 'BIG').length;
+  const big20 = sides.slice(0, 20).filter(s => s === 'BIG').length;
+  const changes = countChanges(sides.slice(0, 10));
+  const zlr = sides.slice(0, 5).reduce((sum, s) => sum + (s === 'BIG' ? 1 : -1), 0);
+  const regime = detectMarketRegime({ sides, streak, prevStreak, correctionCount, big10, changes });
+  const windows = computeWindowScores(sides, nums);
+  const block = detectBlockRhythm(sides);
+  const pingPong = detectPingPong(sides);
+  const last5 = sides.slice(0, 5);
+  const last5nums = nums.slice(0, 5);
+  return { nums, sides, streak, prevStreak, correctionCount, hot, patternMemory5, patternMemory6, avg10, big10, big20, changes, zlr, regime, windows, block, pingPong, last5, last5nums, mode };
+}
+
+function computeStreak(sides) {
+  if (!sides.length) return 0;
+  let c = 1;
+  for (let i = 1; i < sides.length; i++) { if (sides[i] === sides[0]) c++; else break; }
+  return c;
+}
+
+function computePrevStreak(sides) {
+  if (sides.length < 2) return 0;
+  let i = 0;
+  while (i < sides.length && sides[i] === sides[0]) i++;
+  if (i >= sides.length) return 0;
+  const next = sides[i];
+  let c = 1;
+  for (let j = i + 1; j < sides.length; j++) { if (sides[j] === next) c++; else break; }
+  return c;
+}
+
+function computeCorrectionCount(sides, streak, prevStreak) {
+  if (prevStreak >= 4 && sides.length > streak && sides[streak] !== sides[0]) return streak;
+  return 0;
+}
+
+function countChanges(sides) {
+  let c = 0;
+  for (let i = 1; i < sides.length; i++) if (sides[i] !== sides[i - 1]) c++;
+  return c;
+}
+
+function heatMap(nums) {
+  const freq = {};
+  for (let i = 0; i < 10; i++) freq[i] = 0;
+  nums.forEach(n => { if (freq[n] !== undefined) freq[n]++; });
+  let bigScore = 0, smallScore = 0;
+  for (let n = 0; n < 10; n++) { if (n >= 5) bigScore += freq[n]; else smallScore += freq[n]; }
+  return { freq, side: bigScore >= smallScore ? 'BIG' : 'SMALL', bigScore, smallScore };
+}
+
+function findPatternMemory(history, len) {
+  if (history.length < len * 2) return { side: null, count: 0, seq: '' };
+  const current = history.slice(0, len).map(r => r.bigSmall).join(',');
+  const counts = { BIG: 0, SMALL: 0 };
+  for (let i = len; i < history.length - len; i++) {
+    const past = history.slice(i, i + len).map(r => r.bigSmall).join(',');
+    if (past === current) counts[history[i - 1].bigSmall]++;
+  }
+  if (counts.BIG > counts.SMALL) return { side: 'BIG', count: counts.BIG, seq: current };
+  if (counts.SMALL > counts.BIG) return { side: 'SMALL', count: counts.SMALL, seq: current };
+  return { side: null, count: 0, seq: current };
+}
+
+function detectMarketRegime(feats) {
+  if (feats.prevStreak >= 4 && feats.correctionCount > 0 && feats.correctionCount < Math.floor(feats.prevStreak * 0.5)) return 'reversal';
+  if (feats.streak >= 3 || feats.big10 >= 7 || feats.big10 <= 3) return 'trending';
+  if (feats.changes >= 7) return 'choppy';
+  return 'neutral';
+}
+
+function computeWindowScores(sides, nums) {
+  const scores = {};
+  [5, 10, 15, 20, 30, 40, 50, 80].forEach(w => {
+    const part = sides.slice(0, w);
+    const big = part.filter(s => s === 'BIG').length;
+    scores[w] = { big, small: part.length - big, total: part.length };
+  });
+  return scores;
+}
+
+function detectBlockRhythm(sides) {
+  if (sides.length < 4) return { name: null, next: null, score: 0 };
+  for (const p of BLOCK_PATTERNS) {
+    const slice = sides.slice(0, p.seq.length);
+    if (slice.length < p.seq.length) continue;
+    let ok = true;
+    for (let i = 0; i < p.seq.length; i++) if (slice[i] !== p.seq[i]) { ok = false; break; }
+    if (ok) return { name: p.seq.join(''), next: p.next, score: p.weight };
+  }
+  return { name: null, next: null, score: 0 };
+}
+
+function detectPingPong(sides) {
+  if (sides.length < 4) return false;
+  for (let i = 1; i < 5 && i < sides.length; i++) if (sides[i] === sides[i - 1]) return false;
+  return true;
+}
+
+function runSubModels(feats, period, lossStreak) {
+  const votes = {};
+  votes.santoryuSDD = santoryuSDD(feats);
+  votes.patternMatrix = patternMatrix(feats);
+  votes.frequencyEnma = frequencyEnma(feats);
+  votes.markovTransition = markovTransition(feats);
+  votes.rdnSha256 = rdnSha256(feats, period, lossStreak);
+  votes.temporalBayesian = temporalBayesian(feats, period);
+  votes.fusionUltra = fusionUltra(feats);
+  votes.neuralHashTensor = neuralHashTensor(feats, period);
+  votes.v15Trend = v15Trend(feats, period);
+  votes.rdx10 = rdx10(feats);
+  votes.hexCalibration = hexCalibration(feats, lossStreak);
+  votes.dhaniPatternBank = dhaniPatternBank(feats);
+  votes.silentAI = silentAI(feats);
+  votes.roadPattern = roadPattern(feats);
+  votes.yadavPatternEngine = yadavPatternEngine(feats, period);
+  votes.yadavStreakEngine = yadavStreakEngine(feats, period);
+  votes.yantraTrend = yantraTrend(feats, period);
+  votes.guruPrime = guruPrime(feats, period);
+  votes.guruSuruEnsemble = guruSuruEnsemble(feats, period);
+  votes.fusionPatternEngine = fusionPatternEngine(feats);
+  votes.zlrMomentum = zlrMomentum(feats);
+  votes.blockRhythm = blockRhythm(feats);
+  votes.globalTrendModel = globalTrendModel(feats);
+  votes.dynamicPatternMemory = dynamicPatternMemory(feats);
+  votes.distributionDrift = distributionDrift(feats);
+  votes.recencyWeighted = recencyWeighted(feats);
+  votes.entropyBreaker = entropyBreaker(feats);
+  votes.secondOrderMarkov = secondOrderMarkov(feats);
+  votes.metaOracle = metaOracle(feats, period, lossStreak);
+  votes.confidenceSharpening = confidenceSharpening(votes, feats);
+  for (const name of Object.keys(votes)) {
+    if (state.inversions[name]) votes[name].side = flipSide(votes[name].side);
+  }
+  return votes;
+}
+
+function santoryuSDD(feats) {
+  const sides = feats.sides;
+  if (!sides.length) return { side: 'BIG', score: 0, reason: 'No data', pattern: null };
+  const older = sides.slice(5, 10);
+  const latest = sides.slice(0, 5);
+  const olderBig = older.filter(s => s === 'BIG').length;
+  const latestBig = latest.filter(s => s === 'BIG').length;
+  if (latestBig > olderBig + 1) return { side: 'BIG', score: 0.6, reason: 'SDD trend shift up', pattern: 'sdd-up' };
+  if (latestBig < olderBig - 1) return { side: 'SMALL', score: 0.6, reason: 'SDD trend shift down', pattern: 'sdd-down' };
+  const gapsB = [], gapsS = [];
+  let lastB = -1, lastS = -1;
+  for (let i = 0; i < sides.length; i++) {
+    if (sides[i] === 'BIG') { if (lastB >= 0) gapsB.push(i - lastB); lastB = i; }
+    else { if (lastS >= 0) gapsS.push(i - lastS); lastS = i; }
+  }
+  const avgB = gapsB.length ? gapsB.reduce((a, b) => a + b, 0) / gapsB.length : 0;
+  const avgS = gapsS.length ? gapsS.reduce((a, b) => a + b, 0) / gapsS.length : 0;
+  if (gapsB.length && gapsB[gapsB.length - 1] >= avgB) return { side: 'BIG', score: 0.4, reason: 'SDD B gap rhythm', pattern: 'sdd-gap' };
+  if (gapsS.length && gapsS[gapsS.length - 1] >= avgS) return { side: 'SMALL', score: 0.4, reason: 'SDD S gap rhythm', pattern: 'sdd-gap' };
+  return { side: sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.2, reason: 'SDD solo fade', pattern: 'sdd-solo' };
+}
+
+function patternMatrix(feats) {
+  const sides = feats.sides;
+  for (const p of FUSION_PATTERNS) {
+    if (p.seq.length > sides.length) continue;
+    let ok = true;
+    for (let i = 0; i < p.seq.length; i++) if (sides[i] !== p.seq[i]) { ok = false; break; }
+    if (ok) return { side: p.next, score: Math.min(Math.abs(p.weight) / 60, 1), reason: 'Pattern: ' + p.name, pattern: p.name };
+  }
+  const str = sides.slice(0, 8).join('');
+  for (const p of GURU_SURU_PATTERNS) {
+    if (p.re.test(str)) return { side: p.next, score: p.conf, reason: 'Guru pattern: ' + p.name, pattern: p.name };
+  }
+  return { side: sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.15, reason: 'No pattern match', pattern: null };
+}
+
+function frequencyEnma(feats) {
+  const last50 = feats.nums.slice(0, 50);
+  const freq = {};
+  for (let i = 0; i < 10; i++) freq[i] = 0;
+  last50.forEach(n => freq[n]++);
+  let big = 0, small = 0;
+  for (let n = 0; n < 10; n++) { if (n >= 5) big += freq[n]; else small += freq[n]; }
+  const total = big + small || 1;
+  const ratio = big / total;
+  if (ratio > 0.7) return { side: 'SMALL', score: 0.55, reason: 'Frequency big overload', pattern: 'freq-overload' };
+  if (ratio < 0.3) return { side: 'BIG', score: 0.55, reason: 'Frequency small overload', pattern: 'freq-overload' };
+  if (big > small) return { side: 'BIG', score: 0.35, reason: 'Frequency big heat', pattern: 'freq-heat' };
+  return { side: 'SMALL', score: 0.35, reason: 'Frequency small heat', pattern: 'freq-heat' };
+}
+
+function markovTransition(feats) {
+  const sides = feats.sides.slice(0, 30);
+  if (sides.length < 4) return { side: 'BIG', score: 0, reason: 'Markov no data', pattern: null };
+  const counts = { BB: 0, BS: 0, SB: 0, SS: 0 };
+  for (let i = 0; i < sides.length - 1; i++) counts[sides[i][0] + sides[i + 1][0]]++;
+  const last = sides[0][0];
+  const toB = counts[last + 'B'] || 0;
+  const toS = counts[last + 'S'] || 0;
+  let side = toB > toS ? 'BIG' : 'SMALL';
+  let score = Math.min(Math.abs(toB - toS) / Math.max(toB + toS, 1), 1);
+  const counts2 = {};
+  for (let i = 0; i < sides.length - 2; i++) {
+    const k = sides[i][0] + sides[i + 1][0] + sides[i + 2][0];
+    counts2[k] = (counts2[k] || 0) + 1;
+  }
+  const last2 = sides[0][0] + sides[1][0];
+  const toB2 = counts2[last2 + 'B'] || 0;
+  const toS2 = counts2[last2 + 'S'] || 0;
+  if (toB2 + toS2 > 0) {
+    if (toB2 > toS2) { side = 'BIG'; score = Math.max(score, Math.min(Math.abs(toB2 - toS2) / (toB2 + toS2), 1)); }
+    else { side = 'SMALL'; score = Math.max(score, Math.min(Math.abs(toB2 - toS2) / (toB2 + toS2), 1)); }
+  }
+  return { side, score, reason: 'Markov transition', pattern: 'markov' };
+}
+
+function rdnSha256(feats, period, lossStreak) {
+  const seed = `${state.mode}|${period}|${feats.nums.slice(0, 10).join('')}|${feats.sides.slice(0, 10).join('')}|${lossStreak}`;
+  const hash = sha256(seed);
+  let big = 0, small = 0, xor = 0;
+  for (let i = 0; i < 20; i++) {
+    const b = parseInt(hash.substr(i * 2, 2), 16);
+    if (b % 2 === 0) big++; else small++;
+    xor ^= b;
+  }
+  let side = big > small ? 'BIG' : 'SMALL';
+  if (xor % 2 === 0 && big === small) side = 'BIG';
+  return { side, score: Math.min(Math.abs(big - small) / 20, 1), reason: 'RDN SHA-256', pattern: 'rdn-sha' };
+}
+
+function temporalBayesian(feats, period) {
+  const last20 = feats.sides.slice(0, 20);
+  const big = last20.filter(s => s === 'BIG').length;
+  const likelihood = big / 20;
+  const prior = 0.5;
+  const denom = (likelihood * prior) + ((1 - likelihood) * (1 - prior)) || 1;
+  const posterior = (likelihood * prior) / denom;
+  const digits = String(period).slice(-3);
+  const parity = parseInt(digits, 10) % 2 === 0 ? 'BIG' : 'SMALL';
+  const side = posterior > 0.5 ? 'BIG' : 'SMALL';
+  const score = 0.35 + Math.abs(posterior - 0.5);
+  if (parity === side) return { side, score: Math.min(score + 0.1, 1), reason: 'Bayesian + parity', pattern: 'bayesian' };
+  return { side, score, reason: 'Bayesian', pattern: 'bayesian' };
+}
+
+function fusionUltra(feats) {
+  let score = 0;
+  const sides = feats.sides;
+  const nums = feats.nums;
+  const big10 = sides.slice(0, 10).filter(s => s === 'BIG').length;
+  if (big10 >= 7) score += 35;
+  else if (big10 <= 3) score -= 35;
+  else if (big10 > 5) score += 15;
+  else if (big10 < 5) score -= 15;
+  if (feats.streak >= 4) score += (sides[0] === 'BIG' ? -45 : 45);
+  const big20 = sides.slice(0, 20).filter(s => s === 'BIG').length;
+  if (big20 >= 15) score -= 35;
+  if (big20 <= 5) score += 35;
+  const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+  let fibScore = 0;
+  for (let i = 0; i < 10 && i < nums.length; i++) { if (nums[i] >= 5) fibScore += fib[i]; else fibScore -= fib[i]; }
+  score += fibScore / 5;
+  let momentum = 0;
+  for (let i = 1; i < 10 && i < sides.length; i++) { if (sides[i] === sides[i - 1]) momentum++; else momentum--; }
+  score += momentum * 4;
+  if (feats.patternMemory5.side) score += (feats.patternMemory5.side === 'BIG' ? 40 : -40);
+  const last6 = sides.slice(0, 6);
+  for (const p of FUSION_PATTERNS) {
+    if (p.seq.length > last6.length) continue;
+    let ok = true;
+    for (let i = 0; i < p.seq.length; i++) if (last6[i] !== p.seq[i]) { ok = false; break; }
+    if (ok) score += p.weight;
+  }
+  [5, 10, 15, 20, 25, 30].forEach(w => {
+    const part = nums.slice(0, w);
+    const big = part.filter(n => n >= 5).length;
+    if (big > w / 2) score += w / 3;
+    if (big < w / 2) score -= w / 3;
+  });
+  let changes = 0;
+  for (let i = 1; i < 10 && i < sides.length; i++) if (sides[i] !== sides[i - 1]) changes++;
+  if (changes >= 7) score *= 0.8;
+  const side = score >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(Math.abs(score) / 180, 1), reason: 'Fusion ultra engine', pattern: 'fusion' };
+}
+
+function neuralHashTensor(feats, period) {
+  const hash = sha256('TENSOR|' + period + '|' + feats.nums.slice(0, 5).join(','));
+  const bytes = [];
+  for (let i = 0; i < 32; i++) bytes.push(parseInt(hash.substr(i * 2, 2), 16));
+  const features = [
+    (feats.nums[0] || 5) / 9,
+    feats.sides[0] === 'BIG' ? 1 : 0,
+    Math.min(feats.streak, 5) / 5,
+    feats.avg10 / 9,
+    feats.big10 / 10,
+    Math.min(feats.changes, 9) / 9,
+    (feats.zlr + 5) / 10
+  ];
+  const weights = bytes.slice(0, 16).map(b => (b / 255) * 2 - 1);
+  let score = 0;
+  for (let i = 0; i < 16; i++) score += (features[i % features.length] || 0) * weights[i];
+  return { side: score >= 0 ? 'BIG' : 'SMALL', score: Math.min(Math.abs(score), 1), reason: 'Neural hash tensor', pattern: 'tensor' };
+}
+
+function v15Trend(feats, period) {
+  const last3 = feats.nums.slice(0, 3);
+  const sides = last3.map(getBigSmall);
+  const hashGuard = sha256('V15|' + period + '|' + last3.join(','));
+  const byte = parseInt(hashGuard.substr(0, 2), 16);
+  if (sides.length < 3) return { side: byte >= 128 ? 'BIG' : 'SMALL', score: 0.3, reason: 'V15 hash guard', pattern: 'v15' };
+  if (sides.every(s => s === sides[0])) return { side: sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.7, reason: 'V15 3-streak break', pattern: 'v15-break' };
+  const big = sides.filter(s => s === 'BIG').length;
+  const side = big >= 2 ? 'BIG' : 'SMALL';
+  return { side, score: 0.45 + (byte / 255) * 0.2, reason: 'V15 last-3 trend', pattern: 'v15-trend' };
+}
+
+function rdx10(feats) {
+  const last10 = feats.nums.slice(0, 10);
+  if (!last10.length) return { side: 'BIG', score: 0, reason: 'RDX no data', pattern: null };
+  const avg = last10.reduce((a, b) => a + b, 0) / last10.length;
+  if (avg > 5.5) return { side: 'SMALL', score: 0.6, reason: 'RDX overbought', pattern: 'rdx' };
+  if (avg < 4.5) return { side: 'BIG', score: 0.6, reason: 'RDX oversold', pattern: 'rdx' };
+  return { side: avg >= 5 ? 'BIG' : 'SMALL', score: 0.3, reason: 'RDX average', pattern: 'rdx' };
+}
+
+function hexCalibration(feats, lossStreak) {
+  const last = feats.sides[0];
+  if (lossStreak >= 2) {
+    const side = last === 'BIG' ? 'SMALL' : 'BIG';
+    return { side, score: Math.min(0.25 + lossStreak * 0.12, 0.8), reason: 'Loss recovery calibration', pattern: 'hex-loss' };
+  }
+  return { side: last === 'BIG' ? 'SMALL' : 'BIG', score: 0.2, reason: 'Hex calibration', pattern: 'hex' };
+}
+
+function dhaniPatternBank(feats) {
+  const sides = feats.sides.slice(0, 4);
+  for (const p of DHANI_BANK) {
+    if (p.seq.length > sides.length) continue;
+    let ok = true;
+    for (let i = 0; i < p.seq.length; i++) if (sides[i] !== p.seq[i]) { ok = false; break; }
+    if (ok) return { side: p.next, score: p.weight, reason: 'Dhani bank match', pattern: p.seq.join('') };
+  }
+  return { side: sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.1, reason: 'Dhani weak memory', pattern: null };
+}
+
+function silentAI(feats) {
+  let score = 0;
+  const sides = feats.sides;
+  const big20 = sides.slice(0, 20).filter(s => s === 'BIG').length;
+  if (big20 > 12) score -= 0.4;
+  if (big20 < 8) score += 0.4;
+  if (feats.streak >= 3) score -= feats.streak * 0.18 * (sides[0] === 'BIG' ? 1 : -1);
+  if (feats.hot.side === 'BIG') score += 0.3; else score -= 0.3;
+  const side = score >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(Math.abs(score), 1), reason: 'Silent AI trend', pattern: 'silent' };
+}
+
+function roadPattern(feats) {
+  let score = 0;
+  const sides = feats.sides;
+  const last = sides[0];
+  const streak = feats.streak;
+  if (streak === 1) score += last === 'BIG' ? -0.15 : 0.15;
+  else if (streak === 2) score += last === 'BIG' ? 0.2 : -0.2;
+  else if (streak >= 3 && streak < 5) score += last === 'BIG' ? 0.35 : -0.35;
+  else if (streak >= 5) score += last === 'BIG' ? -0.5 : 0.5;
+  if (feats.prevStreak >= 4 && feats.correctionCount < Math.floor(feats.prevStreak * 0.5)) score += last === 'BIG' ? -0.4 : 0.4;
+  if (feats.pingPong) score += last === 'BIG' ? -0.4 : 0.4;
+  const last4 = sides.slice(0, 4).join(',');
+  const prev4 = sides.slice(4, 8).join(',');
+  if (last4 === prev4 && last4.length === 7) score += last4[0] === 'B' ? 0.3 : -0.3;
+  const big10 = sides.slice(0, 10).filter(s => s === 'BIG').length;
+  if (big10 >= 7) score -= 0.4;
+  if (big10 <= 3) score += 0.4;
+  const zlr = sides.slice(0, 5).reduce((sum, s) => sum + (s === 'BIG' ? 1 : -1), 0);
+  if (zlr > 0 && score > 0) score += 0.1;
+  else if (zlr < 0 && score < 0) score += 0.1;
+  else if (zlr > 0 && score < 0) score -= 0.1;
+  else if (zlr < 0 && score > 0) score -= 0.1;
+  const side = score >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(Math.abs(score), 1), reason: 'Road pattern', pattern: 'road' };
+}
+
+function yadavPatternEngine(feats, period) {
+  const scores = { BIG: 0, SMALL: 0 };
+  const last5 = feats.last5;
+  last5.forEach((s, i) => scores[s] += (5 - i) * 0.15);
+  const [r0, r1, r2] = last5;
+  if (r0 === r1 && r1 === r2) scores[r0] += 0.3;
+  let consec = 0;
+  for (let r of feats.sides) { if (r === feats.sides[0]) consec++; else break; }
+  if (consec === 1 || consec === 2) scores[feats.sides[0]] += 0.5;
+  else if (consec >= 4) scores[flipSide(feats.sides[0])] += 0.55;
+  const last15 = feats.sides.slice(0, 15);
+  const bigCount = last15.filter(s => s === 'BIG').length;
+  const smallCount = last15.length - bigCount;
+  if (bigCount > smallCount + 2) scores['SMALL'] += 0.4;
+  else if (smallCount > bigCount + 2) scores['BIG'] += 0.4;
+  const seed = parseInt(String(period).slice(-3)) || 0;
+  const seedBias = (seed % 7) - 3;
+  scores[seedBias >= 0 ? 'BIG' : 'SMALL'] += Math.abs(seedBias) / 10;
+  const winner = scores.BIG >= scores.SMALL ? 'BIG' : 'SMALL';
+  const total = scores.BIG + scores.SMALL || 1;
+  const score = Math.min(0.95, Math.max(0.45, Math.abs(scores.BIG - scores.SMALL) / total + 0.5));
+  return { side: winner, score, reason: 'Yadav pattern engine', pattern: feats.block && feats.block.name ? feats.block.name : 'yadav' };
+}
+
+function yadavStreakEngine(feats, period) {
+  const scores = { BIG: 0, SMALL: 0 };
+  const streakType = feats.sides[0];
+  if (feats.streak === 1 || feats.streak === 2) scores[streakType] += 0.5;
+  else if (feats.streak >= 4) scores[flipSide(streakType)] += 0.55;
+  else if (feats.streak === 3) scores[streakType] += 0.15;
+  const last8 = feats.sides.slice(0, 8);
+  let transitions = 0;
+  for (let i = 1; i < last8.length; i++) if (last8[i] !== last8[i - 1]) transitions++;
+  const entropy = last8.length > 1 ? transitions / (last8.length - 1) : 0;
+  if (entropy < 0.3) scores[streakType] += 0.2;
+  if (entropy > 0.7) scores[flipSide(streakType)] += 0.3;
+  const big5 = feats.last5nums.filter(n => n >= 5).length;
+  if (big5 > 3) scores['SMALL'] += 0.2;
+  if (big5 < 2) scores['BIG'] += 0.2;
+  const seed = parseInt(String(period).slice(-5)) || 0;
+  const modVal = (seed * 17 + 13) % 100;
+  if (modVal > 50) scores['BIG'] += (modVal - 50) / 200;
+  else scores['SMALL'] += (50 - modVal) / 200;
+  const winner = scores.BIG >= scores.SMALL ? 'BIG' : 'SMALL';
+  const total = scores.BIG + scores.SMALL || 1;
+  const score = Math.min(0.95, Math.max(0.45, Math.abs(scores.BIG - scores.SMALL) / total + 0.5));
+  return { side: winner, score, reason: 'Yadav streak engine', pattern: 'streak' + feats.streak };
+}
+
+function yantraTrend(feats, period) {
+  const s = feats.sides;
+  for (const t of YANTRA_TEMPLATES) {
+    if (t.test(s)) {
+      const next = t.nextFn(s);
+      return { side: next, score: t.conf, reason: 'Yantra ' + t.name, pattern: t.name };
+    }
+  }
+  const periodNum = parseInt(String(period).slice(-4)) || 0;
+  const recent = feats.nums.slice(0, 15);
+  const types = recent.map(getBigSmall);
+  const bCount = types.filter(t => t === 'BIG').length;
+  const sCount = types.length - bCount;
+  if (bCount > sCount * 1.8) return { side: 'SMALL', score: 0.9, reason: 'Yantra overload', pattern: 'yantra-overload' };
+  if (sCount > bCount * 1.8) return { side: 'BIG', score: 0.9, reason: 'Yantra overload', pattern: 'yantra-overload' };
+  const side = bCount >= sCount ? 'BIG' : 'SMALL';
+  return { side, score: 0.5, reason: 'Yantra fallback', pattern: null };
+}
+
+function guruPrime(feats, period) {
+  const last3 = feats.sides.slice(0, 3);
+  const counts = { BIG: 0, SMALL: 0 };
+  last3.forEach(s => counts[s]++);
+  let side = counts.BIG > counts.SMALL ? 'BIG' : 'SMALL';
+  const maxCount = Math.max(counts.BIG, counts.SMALL);
+  if (maxCount < 2) side = parseInt(String(period).slice(-1)) % 2 === 0 ? 'BIG' : 'SMALL';
+  return { side, score: maxCount >= 2 ? 0.7 : 0.45, reason: 'Guru Prime last-3', pattern: 'guru3' };
+}
+
+function guruSuruEnsemble(feats, period) {
+  const votes = [];
+  const s = feats.sides;
+  const n = feats.nums;
+  const last5 = s.slice(0, 5);
+  const big5 = last5.filter(x => x === 'BIG').length;
+  if (big5 >= 4) votes.push({ side: 'BIG', w: 0.95 });
+  else if (big5 <= 1) votes.push({ side: 'SMALL', w: 0.95 });
+  if (s.slice(0, 5).every((v, i, a) => i === 0 || v !== a[i - 1])) votes.push({ side: flipSide(s[0]), w: 0.9 });
+  const last20 = s.slice(0, 20);
+  const big20 = last20.filter(x => x === 'BIG').length;
+  if (big20 > 12) votes.push({ side: 'SMALL', w: 0.9 });
+  if (big20 < 8) votes.push({ side: 'BIG', w: 0.9 });
+  const last10str = s.slice(0, 10).join('');
+  for (const p of GURU_SURU_PATTERNS) if (p.re.test(last10str)) votes.push({ side: p.next, w: p.conf });
+  const counts = { BB: 0, BS: 0, SB: 0, SS: 0 };
+  for (let i = 0; i < s.length - 1; i++) counts[s[i][0] + s[i + 1][0]] = (counts[s[i][0] + s[i + 1][0]] || 0) + 1;
+  const last = s[0][0];
+  const toB = counts[last + 'B'] || 0;
+  const toS = counts[last + 'S'] || 0;
+  if (toB + toS > 0) votes.push({ side: toB > toS ? 'BIG' : 'SMALL', w: Math.min(0.8, Math.abs(toB - toS) / (toB + toS)) });
+  const fib = [1, 2, 3, 5, 8];
+  const results = [];
+  for (let i = 0; i < fib.length && fib[i] - 1 < n.length; i++) results.push(getBigSmall(n[fib[i] - 1]));
+  const bigF = results.filter(x => x === 'BIG').length;
+  if (bigF !== results.length / 2) votes.push({ side: bigF > results.length / 2 ? 'BIG' : 'SMALL', w: 0.8 });
+  if (s.length >= 3 && s[0] === s[1] && s[1] === s[2]) votes.push({ side: flipSide(s[0]), w: 0.95 });
+  if (s.length >= 3 && s[0] !== s[1] && s[1] !== s[2]) votes.push({ side: s[0], w: 0.9 });
+  const scores = { BIG: 0, SMALL: 0 };
+  votes.forEach(v => { scores[v.side] += v.w; });
+  const side = scores.BIG >= scores.SMALL ? 'BIG' : 'SMALL';
+  const total = scores.BIG + scores.SMALL || 1;
+  const score = Math.min(0.95, Math.max(0.45, Math.abs(scores.BIG - scores.SMALL) / total + 0.5));
+  return { side, score, reason: 'Guru Suru ensemble', pattern: 'guru-ensemble' };
+}
+
+function fusionPatternEngine(feats) {
+  let score = 0;
+  let detected = [];
+  const sides = feats.sides;
+  const nums = feats.nums;
+  for (const p of FUSION_PATTERNS) {
+    if (p.seq.length > sides.length) continue;
+    let ok = true;
+    for (let i = 0; i < p.seq.length; i++) if (sides[i] !== p.seq[i]) { ok = false; break; }
+    if (ok) { score += p.weight; detected.push(p.name); if (p.next === 'BIG') score += 12; else score -= 12; }
+  }
+  const big10 = sides.slice(0, 10).filter(s => s === 'BIG').length;
+  if (big10 >= 7) score -= 35;
+  if (big10 <= 3) score += 35;
+  if (feats.streak >= 4) score += (sides[0] === 'BIG' ? -45 : 45);
+  const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+  let fibScore = 0;
+  for (let i = 0; i < 10 && i < nums.length; i++) { if (nums[i] >= 5) fibScore += fib[i]; else fibScore -= fib[i]; }
+  score += fibScore / 5;
+  let changes = 0;
+  for (let i = 1; i < 10 && i < sides.length; i++) if (sides[i] !== sides[i - 1]) changes++;
+  if (changes >= 7) score *= 0.8;
+  const side = score >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(Math.abs(score) / 180, 1), reason: 'Fusion pattern engine' + (detected.length ? ' [' + detected[0] + ']' : ''), pattern: detected[0] || null };
+}
+
+function zlrMomentum(feats) {
+  const zlr = feats.zlr;
+  const score = Math.abs(zlr) * 0.15;
+  const side = zlr >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(score + 0.35, 1), reason: 'ZLR momentum ' + (zlr > 0 ? '+' : '') + zlr, pattern: 'zlr' + zlr };
+}
+
+function blockRhythm(feats) {
+  if (feats.block && feats.block.next) {
+    return { side: feats.block.next, score: Math.min(Math.abs(feats.block.score) + 0.4, 1), reason: 'Block rhythm: ' + feats.block.name, pattern: feats.block.name };
+  }
+  return { side: flipSide(feats.sides[0]), score: 0.2, reason: 'No block rhythm', pattern: null };
+}
+
+function dynamicPatternMemory(feats) {
+  const sides = feats.sides;
+  for (const len of [5, 4, 3]) {
+    if (sides.length < len + 2) continue;
+    const current = sides.slice(0, len).join(',');
+    const counts = { BIG: 0, SMALL: 0 };
+    for (let i = len; i < sides.length - 1; i++) {
+      const past = sides.slice(i, i + len).join(',');
+      if (past === current) counts[sides[i - 1]]++;
+    }
+    if (counts.BIG > counts.SMALL) {
+      return { side: 'BIG', score: Math.min(0.6 + (counts.BIG - counts.SMALL) * 0.1, 0.95), reason: 'Dynamic memory ' + len, pattern: 'mem' + len + '-' + current };
+    }
+    if (counts.SMALL > counts.BIG) {
+      return { side: 'SMALL', score: Math.min(0.6 + (counts.SMALL - counts.BIG) * 0.1, 0.95), reason: 'Dynamic memory ' + len, pattern: 'mem' + len + '-' + current };
+    }
+  }
+  return { side: sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.2, reason: 'No dynamic memory', pattern: null };
+}
+
+function distributionDrift(feats) {
+  const nums = feats.nums;
+  const recent = nums.slice(0, 20);
+  const older = nums.slice(20, 40);
+  const avgRecent = average(recent);
+  const avgOlder = older.length ? average(older) : 5;
+  if (avgRecent > avgOlder + 0.8) return { side: 'SMALL', score: 0.65, reason: 'Mean drift correction down', pattern: 'drift' };
+  if (avgRecent < avgOlder - 0.8) return { side: 'BIG', score: 0.65, reason: 'Mean drift correction up', pattern: 'drift' };
+  return { side: avgRecent >= 5 ? 'BIG' : 'SMALL', score: 0.3, reason: 'Drift neutral', pattern: 'drift' };
+}
+
+function recencyWeighted(feats) {
+  const sides = feats.sides.slice(0, 15);
+  let score = 0;
+  sides.forEach((s, i) => { score += (s === 'BIG' ? 1 : -1) * (15 - i); });
+  const side = score >= 0 ? 'BIG' : 'SMALL';
+  return { side, score: Math.min(Math.abs(score) / 60, 0.9), reason: 'Recency weighted majority', pattern: 'recency' };
+}
+
+function entropyBreaker(feats) {
+  const sides = feats.sides.slice(0, 10);
+  let transitions = 0;
+  for (let i = 1; i < sides.length; i++) if (sides[i] !== sides[i - 1]) transitions++;
+  const entropy = sides.length > 1 ? transitions / (sides.length - 1) : 0;
+  if (entropy > 0.7) return { side: flipSide(feats.sides[0]), score: 0.6, reason: 'High entropy break', pattern: 'entropy' };
+  if (entropy < 0.2) return { side: feats.sides[0], score: 0.6, reason: 'Low entropy continuation', pattern: 'entropy' };
+  return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.25, reason: 'Entropy neutral', pattern: 'entropy' };
+}
+
+function secondOrderMarkov(feats) {
+  const sides = feats.sides.slice(0, 30);
+  if (sides.length < 4) return { side: 'BIG', score: 0.2, reason: '2nd-order Markov no data', pattern: 'markov2' };
+  const counts = {};
+  for (let i = 0; i < sides.length - 2; i++) {
+    const key = sides[i] + ',' + sides[i + 1];
+    const next = sides[i + 2];
+    counts[key] = counts[key] || { BIG: 0, SMALL: 0 };
+    counts[key][next]++;
+  }
+  const key = sides[0] + ',' + sides[1];
+  const c = counts[key];
+  if (!c) return { side: flipSide(sides[0]), score: 0.3, reason: '2nd-order Markov fallback', pattern: 'markov2' };
+  const side = c.BIG > c.SMALL ? 'BIG' : 'SMALL';
+  const score = Math.min(Math.abs(c.BIG - c.SMALL) / (c.BIG + c.SMALL || 1), 0.9);
+  return { side, score, reason: '2nd-order Markov', pattern: 'markov2' };
+}
+
+function metaOracle(feats, period, lossStreak) {
+  const recentLogs = state.logs.slice(0, 25).filter(l => l.status === 'WIN' || l.status === 'LOSS');
+  if (!recentLogs.length) return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.3, reason: 'Meta oracle no history', pattern: 'meta' };
+  let best = null, bestAcc = 0;
+  for (const name of Object.keys(DEFAULT_WEIGHTS)) {
+    const relevant = recentLogs.filter(l => l.subVotes && l.subVotes[name]);
+    if (relevant.length < 5) continue;
+    const correct = relevant.filter(l => l.subVotes[name].side === l.actualSide).length;
+    const acc = correct / relevant.length;
+    if (acc > bestAcc) { bestAcc = acc; best = name; }
+  }
+  if (best && bestAcc > 0.55 && MODEL_FUNCTIONS[best]) {
+    const vote = MODEL_FUNCTIONS[best](feats, period, lossStreak);
+    return { side: vote.side, score: Math.min(bestAcc, 0.95), reason: 'Meta oracle selects ' + best, pattern: 'meta-' + best };
+  }
+  return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.35, reason: 'Meta oracle fallback', pattern: 'meta-fallback' };
+}
+
+function confidenceSharpening(votes, feats) {
+  const highPerf = Object.entries(votes).filter(([name, v]) => {
+    const ms = state.modelStats[name];
+    return ms && ms.total >= 6 && ms.accuracy >= 55;
+  }).map(([n, v]) => v);
+  if (!highPerf.length) return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.25, reason: 'Confidence sharpen no high-perf', pattern: 'sharpen' };
+  const big = highPerf.filter(v => v.side === 'BIG').length;
+  const small = highPerf.length - big;
+  if (big === 0) return { side: 'SMALL', score: 0.85, reason: 'High-perf models unanimous SMALL', pattern: 'sharpen' };
+  if (small === 0) return { side: 'BIG', score: 0.85, reason: 'High-perf models unanimous BIG', pattern: 'sharpen' };
+  const side = big > small ? 'BIG' : 'SMALL';
+  return { side, score: 0.45, reason: 'High-perf models split', pattern: 'sharpen' };
+}
+
+const MODEL_FUNCTIONS = {
+  santoryuSDD, patternMatrix, frequencyEnma, markovTransition, rdnSha256, temporalBayesian,
+  fusionUltra, neuralHashTensor, v15Trend, rdx10, hexCalibration, dhaniPatternBank, silentAI,
+  roadPattern, yadavPatternEngine, yadavStreakEngine, yantraTrend, guruPrime, guruSuruEnsemble,
+  fusionPatternEngine, zlrMomentum, blockRhythm, globalTrendModel, dynamicPatternMemory,
+  distributionDrift, recencyWeighted, entropyBreaker, secondOrderMarkov, metaOracle
+};
+
+function globalTrendModel(feats) {
+  const trends = state.globalTrends && state.globalTrends.patterns;
+  if (!trends) return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.2, reason: 'No global trends', pattern: null };
+  const str = feats.sides.slice(0, 6).join(',');
+  let best = null, bestAcc = 0;
+  for (const [key, val] of Object.entries(trends)) {
+    if (!val || !val.total || val.total < 5) continue;
+    const wins = val.wins || 0, losses = val.losses || 0, total = val.total || 1;
+    const acc = wins / total;
+    if (key.startsWith(str) && acc > bestAcc) { bestAcc = acc; best = val; }
+  }
+  if (best && bestAcc > 0.55) {
+    return { side: bestAcc > 0.5 ? 'BIG' : 'SMALL', score: Math.min(bestAcc, 0.85), reason: 'Global trend pattern', pattern: 'global' };
+  }
+  return { side: feats.sides[0] === 'BIG' ? 'SMALL' : 'BIG', score: 0.2, reason: 'Global trend weak', pattern: null };
+}
+
+function ensemblePredict(history, nextPeriod, lossStreak) {
+  const feats = extractFeatures(history, state.mode);
+  const subVotes = runSubModels(feats, nextPeriod, lossStreak);
+  const activeModels = selectActiveModels(subVotes);
+  state.activeModels = activeModels;
+  state.regime = feats.regime;
+  const experts = buildExperts(subVotes, feats, activeModels);
+  return aggregateExperts(experts, subVotes, feats, nextPeriod, activeModels);
+}
+
+function selectActiveModels(subVotes) {
+  const active = [];
+  for (const name of Object.keys(subVotes)) {
+    const ms = state.modelStats[name];
+    const acc = ms && ms.total >= 6 ? ms.accuracy : 50;
+    if (acc >= 35) active.push(name);
+  }
+  return active.length ? active : Object.keys(subVotes);
+}
+
+function getModelMultiplier(name) {
+  const ms = state.modelStats[name];
+  if (!ms || !ms.total) return 1;
+  if (ms.total < 6) return 1;
+  const acc = ms.accuracy;
+  if (acc >= 60) return 2.5;
+  if (acc >= 55) return 1.8;
+  if (acc >= 50) return 1.0;
+  if (acc >= 45) return 0.5;
+  if (acc >= 38) return 0.2;
+  return 0.05;
+}
+
+function getExpertWeight(name) {
+  const es = state.expertStats[name];
+  if (!es || !es.total) return 1;
+  if (es.total < 6) return 1;
+  if (es.accuracy >= 60) return 2;
+  if (es.accuracy >= 55) return 1.5;
+  if (es.accuracy >= 50) return 1;
+  if (es.accuracy >= 45) return 0.6;
+  return 0.2;
+}
+
+function getRegimeBoost(name, regime) {
+  if (regime === 'trending' && (name.includes('Trend') || name.includes('Zeus') || name.includes('Dragon'))) return 1.35;
+  if (regime === 'reversal' && (name.includes('Recovery') || name.includes('Road') || name.includes('Loss'))) return 1.35;
+  if (regime === 'choppy' && (name.includes('RDN') || name.includes('Bayesian') || name.includes('Hash') || name.includes('Yantra'))) return 1.25;
+  return 1;
+}
+
+function buildExperts(subVotes, feats, activeModels) {
+  const cfg = {
+    'Zeus Fusion Council': ['fusionUltra', 'patternMatrix', 'temporalBayesian', 'fusionPatternEngine', 'dynamicPatternMemory', 'metaOracle', 'secondOrderMarkov', 'distributionDrift'],
+    'Road Pattern Oracle': ['patternMatrix', 'dhaniPatternBank', 'roadPattern', 'blockRhythm', 'dynamicPatternMemory', 'entropyBreaker'],
+    'Frequency Heat Engine': ['frequencyEnma', 'silentAI', 'rdx10', 'yadavPatternEngine', 'recencyWeighted', 'distributionDrift'],
+    'Markov Memory Core': ['markovTransition', 'santoryuSDD', 'patternMatrix', 'yantraTrend', 'secondOrderMarkov', 'dynamicPatternMemory'],
+    'RDN SHA Hash Oracle': ['rdnSha256', 'neuralHashTensor', 'v15Trend', 'yantraTrend', 'metaOracle'],
+    'Loss Recovery Shifter': ['hexCalibration', 'roadPattern', 'rdnSha256', 'patternMatrix', 'entropyBreaker'],
+    'Trend Momentum Dragon': ['v15Trend', 'fusionUltra', 'silentAI', 'guruSuruEnsemble', 'yadavStreakEngine', 'recencyWeighted', 'entropyBreaker'],
+    'Bayesian Calibration Core': ['temporalBayesian', 'rdx10', 'hexCalibration', 'frequencyEnma', 'distributionDrift', 'confidenceSharpening'],
+    'Master Ensemble Meta': Object.keys(subVotes)
+  };
+  const experts = {};
+  for (const [name, models] of Object.entries(cfg)) {
+    let big = 0, small = 0, total = 0, reasons = [], activeCount = 0;
+    models.forEach(m => {
+      if (activeModels && !activeModels.includes(m)) return;
+      const v = subVotes[m];
+      if (!v) return;
+      activeCount++;
+      const base = state.weights[m] || 1;
+      const mult = getModelMultiplier(m);
+      const w = base * mult;
+      if (v.side === 'BIG') big += w * v.score;
+      else small += w * v.score;
+      total += w * v.score;
+      reasons.push(m + ' ' + v.side);
+    });
+    const side = big >= small ? 'BIG' : 'SMALL';
+    const denom = big + small || 1;
+    let confidence = Math.round((Math.max(big, small) / denom) * 100);
+    if (activeCount === 0) confidence = 45;
+    experts[name] = { side, confidence, reasons: reasons.slice(0, 2), activeCount };
+  }
+  return experts;
+}
+
+function aggregateExperts(experts, subVotes, feats, nextPeriod, activeModels) {
+  let big = 0, small = 0;
+  const expertWeights = {};
+  Object.entries(experts).forEach(([name, e]) => {
+    const ew = getExpertWeight(name) * getRegimeBoost(name, feats.regime);
+    expertWeights[name] = ew;
+    const contrib = e.confidence * ew;
+    if (e.side === 'BIG') big += contrib;
+    else small += contrib;
+  });
+  const zlr = feats.zlr;
+  let zlrMod = 0;
+  if (zlr > 0 && big > small) zlrMod = 5;
+  else if (zlr < 0 && small > big) zlrMod = 5;
+  else if (zlr > 0 && small > big) zlrMod = -10;
+  else if (zlr < 0 && big > small) zlrMod = -10;
+  const olderBig = feats.sides.slice(5, 10).filter(s => s === 'BIG').length;
+  const latestBig = feats.sides.slice(0, 5).filter(s => s === 'BIG').length;
+  const trendChange = Math.abs(latestBig - olderBig) >= 2;
+  const total = big + small || 1;
+  const margin = Math.max(big, small) / total;
+  let confidence = Math.round(margin * 100) + zlrMod;
+  if (trendChange) confidence -= 8;
+  if (feats.regime === 'choppy' || feats.regime === 'reversal') confidence -= 5;
+  const activeModelAccuracies = activeModels.map(m => { const ms = state.modelStats[m]; return ms && ms.total ? ms.accuracy : 50; });
+  const avgModelAcc = activeModelAccuracies.length ? activeModelAccuracies.reduce((a, b) => a + b, 0) / activeModelAccuracies.length : 50;
+  if (avgModelAcc > 55) confidence += 3;
+  if (avgModelAcc < 45) confidence -= 5;
+  confidence = Math.max(45, Math.min(95, confidence));
+  const side = big >= small ? 'BIG' : 'SMALL';
+  const pool = side === 'BIG' ? CONFIG.bigNumbers : CONFIG.smallNumbers;
+  const hot = feats.hot.freq;
+  const sorted = pool.slice().sort((a, b) => hot[b] - hot[a]);
+  const numbers = sorted.slice(0, 2);
+  const color = getColor(numbers[0]);
+  let reason = 'Ensemble consensus';
+  if (trendChange) reason = 'Trend transition detected';
+  else if (feats.regime === 'reversal') reason = 'Reversal correction bias';
+  else if (feats.regime === 'trending') reason = 'Trend continuation / mature break';
+  else if (feats.regime === 'choppy') reason = 'Choppy market — hash/pattern consensus';
+  else if (confidence < 55) reason = 'Coin flip zone';
+  let matchedPattern = null;
+  const patCandidates = ['patternMatrix', 'fusionPatternEngine', 'yantraTrend', 'blockRhythm', 'dhaniPatternBank', 'dynamicPatternMemory'];
+  for (const name of patCandidates) {
+    const v = subVotes[name];
+    if (v && v.pattern) { matchedPattern = v.pattern; break; }
+  }
+  const thoughts = [];
+  thoughts.push(`Market regime detected: ${feats.regime.toUpperCase()}`);
+  thoughts.push(`Active models: ${activeModels.length} of ${Object.keys(subVotes).length}`);
+  const topModels = Object.entries(subVotes).filter(([n]) => activeModels.includes(n)).sort((a, b) => b[1].score - a[1].score).slice(0, 3).map(([n, v]) => `${n} → ${v.side} (${Math.round(v.score * 100)}%)`).join(', ');
+  thoughts.push(`Top model votes: ${topModels || 'none'}`);
+  const bigExperts = Object.entries(experts).filter(([n, e]) => e.side === 'BIG' && n !== 'Master Ensemble Meta').map(([n]) => n).join(', ');
+  const smallExperts = Object.entries(experts).filter(([n, e]) => e.side === 'SMALL' && n !== 'Master Ensemble Meta').map(([n]) => n).join(', ');
+  thoughts.push(`Expert teams: ${bigExperts ? 'BIG: ' + bigExperts : ''} ${smallExperts ? 'SMALL: ' + smallExperts : ''}`);
+  thoughts.push(`ZLR sum=${zlr > 0 ? '+' : ''}${zlr}, trend-change=${trendChange ? 'yes' : 'no'}`);
+  const bestAcc = Math.max(...activeModelAccuracies.concat(50));
+  const worstAcc = Math.min(...activeModelAccuracies.concat(50));
+  thoughts.push(`Model accuracy spread: ${Math.round(worstAcc)}%–${Math.round(bestAcc)}%`);
+  if (matchedPattern) thoughts.push(`Pattern anchor: ${matchedPattern}`);
+  thoughts.push(`Final thought: ${side} at ${confidence}% confidence — ${reason}.`);
+  return { side, confidence, numbers, color, experts, subVotes, reason, thoughts, expertWeights, activeModels, regime: feats.regime, matchedPattern };
+}
+
+function sha256(ascii) {
+  function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+  const mathPow = Math.pow, maxWord = mathPow(2, 32);
+  let i, j, result = '';
+  const words = [];
+  const asciiBitLength = ascii.length * 8;
+  let hash = sha256.h = sha256.h || [];
+  const k = sha256.k = sha256.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) {
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return;
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((asciiBitLength / maxWord) | 0);
+  words[words.length] = (asciiBitLength);
+  for (j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16);
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+          w[i - 16]
+          + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+          + w[i - 7]
+          + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+        ) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function setMode(mode) {
+  if (state.mode === mode) return;
+  stopPolling();
+  state.mode = mode;
+  state.stats = loadJSON('wingo_stats_' + mode, {wins:0, losses:0, accuracy:0, streak:0, consecutiveLosses:0});
+  state.weights = loadJSON('wingo_weights_' + mode, DEFAULT_WEIGHTS);
+  state.inversions = loadJSON('wingo_inversions_' + mode, {});
+  state.modelStats = loadJSON('wingo_modelStats_' + mode, {});
+  state.expertStats = loadJSON('wingo_expertStats_' + mode, {});
+  loadArchive();
+  loadLogs();
+  state.prediction = null;
+  state.running = true;
+  state.targetReached = false;
+  state.lastPeriod = null;
+  saveSettings();
+  fbSyncGlobalTrends();
+  applySettingsUI();
+  render();
+  startPolling();
+}
+
+function updateSetting(key, value) {
+  if (key === 'targetWins') state.targetWins = Math.max(1, parseInt(value) || 1);
+  else if (key === 'pollSeconds') { state.pollSeconds = parseFloat(value) || 1; startPolling(); }
+  else if (key === 'proxyPrefix') state.proxyPrefix = String(value).trim();
+  else if (key === 'firebaseUrl') state.firebaseUrl = String(value).trim() || FIREBASE_DB;
+  else if (key === 'historyLimit') state.historyLimit = Math.max(100, parseInt(value) || 500);
+  else if (key === 'logLimit') state.logLimit = Math.max(50, parseInt(value) || 300);
+  else if (key === 'cloudSync') state.cloudSync = !!value;
+  else if (key === 'contributeTrends') state.contributeTrends = !!value;
+  saveSettings();
+  render();
+}
+
+function applySettingsUI() {
+  const elTarget = document.getElementById('targetWins'); if (elTarget) elTarget.value = state.targetWins;
+  const elPoll = document.getElementById('pollSeconds'); if (elPoll) elPoll.value = String(state.pollSeconds);
+  const elProxy = document.getElementById('proxyPrefix'); if (elProxy) elProxy.value = state.proxyPrefix;
+  const elFirebase = document.getElementById('firebaseUrl'); if (elFirebase) elFirebase.value = state.firebaseUrl;
+  const elUserId = document.getElementById('userId'); if (elUserId) elUserId.value = getUserId();
+  const elCloud = document.getElementById('cloudSync'); if (elCloud) elCloud.checked = state.cloudSync;
+  const elContribute = document.getElementById('contributeTrends'); if (elContribute) elContribute.checked = state.contributeTrends;
+  const elHist = document.getElementById('historyLimit'); if (elHist) elHist.value = state.historyLimit;
+  const elLog = document.getElementById('logLimit'); if (elLog) elLog.value = state.logLimit;
+  document.getElementById('btn-30s').classList.toggle('active', state.mode === '30S');
+  document.getElementById('btn-1m').classList.toggle('active', state.mode === '1M');
+  document.getElementById('modePill').textContent = state.mode === '30S' ? '30S' : '1M';
+}
+
+function resetStats() {
+  state.stats = { wins: 0, losses: 0, accuracy: 0, streak: 0, consecutiveLosses: 0 };
+  saveStats();
+  render();
+}
+
+function clearAllData() {
+  if (!confirm('Clear all local data including archives, logs, stats and weights?')) return;
+  for (const m of ['30S', '1M']) {
+    localStorage.removeItem('wingo_archive_' + m);
+    localStorage.removeItem('wingo_logs_' + m);
+    localStorage.removeItem('wingo_stats_' + m);
+    localStorage.removeItem('wingo_weights_' + m);
+    localStorage.removeItem('wingo_inversions_' + m);
+    localStorage.removeItem('wingo_modelStats_' + m);
+    localStorage.removeItem('wingo_expertStats_' + m);
+  }
+  localStorage.removeItem('wingo_settings');
+  init();
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const idx = ['predict', 'history', 'wingo', 'experts', 'settings'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  render();
+}
+
+function render() {
+  renderHeader();
+  renderPrediction();
+  renderTimer();
+  renderStats();
+  renderBrain();
+  renderPatternDetector();
+  renderLiveHistory();
+  renderPredictionHistory();
+  renderArchiveHistory();
+  renderExperts();
+  renderGlobalTrends();
+  renderControls();
+  renderCorsMessage();
+}
+
+function renderHeader() {
+  const pill = document.getElementById('apiStatusPill');
+  const dot = document.getElementById('apiDot');
+  const text = document.getElementById('apiStatusText');
+  pill.className = 'pill'; dot.className = 'dot';
+  if (state.apiStatus === 'live') { pill.classList.add('live'); dot.classList.add('live'); text.textContent = 'Live API'; }
+  else if (state.apiStatus === 'local') { pill.classList.add('local'); dot.classList.add('local'); text.textContent = 'Local Archive'; }
+  else { pill.classList.add('local'); dot.classList.add('local'); text.textContent = 'Connecting…'; }
+  document.getElementById('modePill').textContent = state.mode === '30S' ? '30S' : '1M';
+  const lastPill = document.getElementById('lastResultPill');
+  const last = state.logs.find(l => l.status === 'WIN' || l.status === 'LOSS');
+  if (last) {
+    lastPill.className = 'pill ' + (last.status === 'WIN' ? 'big' : 'small');
+    lastPill.textContent = (last.status === 'WIN' ? '✅ ' : '❌ ') + shortPeriod(last.period);
+  } else { lastPill.className = 'pill'; lastPill.textContent = '—'; }
+  updateCloudPill(state.cloudStatus || 'offline');
+}
+
+function renderPrediction() {
+  const periodEl = document.getElementById('predictionPeriod');
+  const resultEl = document.getElementById('predictionResult');
+  const confDisplay = document.getElementById('confidenceDisplay');
+  const colorDisplay = document.getElementById('colorDisplay');
+  const winsDisplay = document.getElementById('winsDisplay');
+  const fill = document.getElementById('confidenceFill');
+  const text = document.getElementById('confidenceText');
+  const pool = document.getElementById('numberPool');
+  const total = state.stats.wins + state.stats.losses;
+  winsDisplay.textContent = total ? state.stats.wins + '/' + total : '0/0';
+  if (!state.prediction) {
+    periodEl.textContent = '—';
+    resultEl.textContent = '—';
+    resultEl.className = 'prediction-result';
+    confDisplay.textContent = '—';
+    colorDisplay.textContent = '—';
+    fill.style.width = '0%';
+    text.textContent = state.history.length < 5 ? 'Collecting history…' : 'Press Start Prediction';
+    pool.innerHTML = '';
+    return;
+  }
+  const p = state.prediction;
+  periodEl.textContent = shortPeriod(p.period);
+  resultEl.textContent = p.side;
+  resultEl.className = 'prediction-result ' + (p.side === 'BIG' ? 'big' : 'small');
+  if (p.status === 'WIN') resultEl.classList.add('pulse-win');
+  if (p.status === 'LOSS') resultEl.classList.add('pulse-loss');
+  confDisplay.textContent = p.confidence + '%';
+  colorDisplay.textContent = p.color;
+  fill.style.width = p.confidence + '%';
+  if (p.confidence < 55) text.innerHTML = '<span class="warning-zone">⚠ COIN FLIP ZONE</span>';
+  else text.textContent = p.reason || 'Ensemble confidence';
+  pool.innerHTML = p.numbers.map(n => `<div class="number-suggest ${getPrimaryColorClass(n)}">${n}</div>`).join('');
+}
+
+function renderTimer() {
+  const ring = document.getElementById('timerRing');
+  const display = document.getElementById('timerDisplay');
+  const caption = document.getElementById('timerCaption');
+  const pct = state.maxTimer ? ((state.maxTimer - state.timer) / state.maxTimer) * 100 : 0;
+  ring.style.setProperty('--progress', pct + '%');
+  display.textContent = Math.ceil(state.timer).toString().padStart(2, '0') + 's';
+  caption.textContent = state.mode === '30S' ? '30-second draw cycle' : '1-minute draw cycle';
+}
+
+function renderStats() {
+  document.getElementById('statWins').textContent = state.stats.wins;
+  document.getElementById('statLosses').textContent = state.stats.losses;
+  document.getElementById('statAccuracy').textContent = state.stats.accuracy + '%';
+  document.getElementById('statStreak').textContent = state.stats.streak || 0;
+  document.getElementById('statConsecLoss').textContent = state.stats.consecutiveLosses || 0;
+  document.getElementById('statTotal').textContent = (state.stats.wins || 0) + (state.stats.losses || 0);
+  const pct = state.targetWins ? Math.min(100, (state.stats.wins / state.targetWins) * 100) : 0;
+  document.getElementById('targetFill').style.width = pct + '%';
+  document.getElementById('targetText').textContent = 'Target: ' + state.stats.wins + '/' + state.targetWins;
+}
+
+function renderBrain() {
+  const regimeEl = document.getElementById('regimeValue');
+  const activeEl = document.getElementById('activeModelsValue');
+  const accEl = document.getElementById('avgModelAccValue');
+  const thoughtList = document.getElementById('thoughtList');
+  if (!regimeEl || !thoughtList) return;
+  if (!state.prediction || !state.prediction.thoughts) {
+    regimeEl.textContent = '—'; regimeEl.className = 'brain-value';
+    activeEl.textContent = '—'; accEl.textContent = '—';
+    thoughtList.innerHTML = '<div class="empty-state">Waiting for first prediction…</div>';
+    return;
+  }
+  const p = state.prediction;
+  regimeEl.textContent = (p.regime || 'neutral').toUpperCase();
+  regimeEl.className = 'brain-value ' + (p.regime || 'neutral');
+  activeEl.textContent = (p.activeModels || []).length + '/' + Object.keys(DEFAULT_WEIGHTS).length;
+  const activeAcc = (p.activeModels || []).map(m => { const ms = state.modelStats[m]; return ms && ms.total ? ms.accuracy : 50; });
+  const avg = activeAcc.length ? Math.round(activeAcc.reduce((a, b) => a + b, 0) / activeAcc.length) : 50;
+  accEl.textContent = avg + '%';
+  thoughtList.innerHTML = p.thoughts.map(t => `<div class="thought-item">${t}</div>`).join('');
+}
+
+function renderPatternDetector() {
+  const el = document.getElementById('patternDetector');
+  if (!el) return;
+  if (!state.prediction) { el.innerHTML = '<div class="empty-state">Waiting for first prediction…</div>'; return; }
+  const p = state.prediction;
+  const lines = [];
+  if (p.matchedPattern) lines.push(`<div class="pattern-line"><span>Matched pattern</span><strong>${p.matchedPattern}</strong></div>`);
+  lines.push(`<div class="pattern-line"><span>Market regime</span><strong class="${p.regime || 'neutral'}">${(p.regime || 'neutral').toUpperCase()}</strong></div>`);
+  lines.push(`<div class="pattern-line"><span>Active experts</span><strong>${Object.keys(p.experts || {}).length}</strong></div>`);
+  lines.push(`<div class="pattern-line"><span>Active models</span><strong>${(p.activeModels || []).length}</strong></div>`);
+  el.innerHTML = lines.join('');
+}
+
+function renderLiveHistory() {
+  const list = document.getElementById('liveHistoryList');
+  if (!state.history.length) { list.innerHTML = '<div class="empty-state">No live history yet.</div>'; return; }
+  list.innerHTML = state.history.slice(0, 12).map(r => {
+    const cls = getPrimaryColorClass(r.number);
+    return `<div class="history-item"><div class="history-period">${shortPeriod(r.period)}</div><div class="history-ball ${cls}">${r.number}</div><div class="history-size ${r.bigSmall === 'BIG' ? 'win' : 'loss'}">${r.bigSmall}</div><div class="history-status">Live</div></div>`;
+  }).join('');
+}
+
+function renderPredictionHistory() {
+  const list = document.getElementById('predictionHistoryList');
+  if (!state.logs.length) { list.innerHTML = '<div class="empty-state">No predictions yet.</div>'; return; }
+  list.innerHTML = state.logs.slice(0, 30).map(log => {
+    let statusClass = 'pending', statusText = '⏳ PENDING';
+    if (log.status === 'WIN') { statusClass = 'win'; statusText = '✅ WIN'; }
+    if (log.status === 'LOSS') { statusClass = 'loss'; statusText = '❌ LOSS'; }
+    return `<div class="history-item ${statusClass}"><div class="history-period">${shortPeriod(log.period)}</div><div class="history-size ${log.side === 'BIG' ? 'win' : 'loss'}">${log.side}</div><div class="history-size ${log.actualSide === 'BIG' ? 'win' : (log.actualSide === 'SMALL' ? 'loss' : '')}">${log.actualSide || '?'}</div><div class="history-status ${statusClass}">${statusText}</div></div>`;
+  }).join('');
+}
+
+function renderArchiveHistory() {
+  const list = document.getElementById('archiveHistoryList');
+  if (!state.archive.length) { list.innerHTML = '<div class="empty-state">No archived history.</div>'; return; }
+  list.innerHTML = state.archive.slice(0, 20).map(r => {
+    const cls = getPrimaryColorClass(r.number);
+    return `<div class="history-item"><div class="history-period">${shortPeriod(r.period)}</div><div class="history-ball ${cls}">${r.number}</div><div class="history-size ${r.bigSmall === 'BIG' ? 'win' : 'loss'}">${r.bigSmall}</div><div class="history-status">Archive</div></div>`;
+  }).join('');
+}
+
+function renderExperts() {
+  const grid = document.getElementById('expertGrid');
+  const msg = document.getElementById('expertMessage');
+  if (!state.prediction || !state.prediction.experts) {
+    grid.innerHTML = ''; msg.classList.remove('hidden');
+  } else {
+    msg.classList.add('hidden');
+    grid.innerHTML = Object.entries(state.prediction.experts).map(([name, e]) => {
+      return `<div class="expert-row"><div class="expert-name">${name}</div><div><span class="expert-vote ${e.side === 'BIG' ? 'big' : 'small'}">${e.side}</span><span class="expert-conf">${e.confidence}%</span></div></div>`;
+    }).join('');
+  }
+  const activeGrid = document.getElementById('activeModelsGrid');
+  if (activeGrid) {
+    if (state.activeModels && state.activeModels.length) {
+      activeGrid.innerHTML = '<div style="font-size:10px;font-weight:800;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;">Active Models</div>' + Object.keys(DEFAULT_WEIGHTS).map(name => {
+        const active = state.activeModels.includes(name);
+        const ms = state.modelStats[name];
+        const acc = ms && ms.total ? ms.accuracy + '%' : '';
+        const inv = state.inversions[name] ? ' inv' : '';
+        return `<span class="${active ? 'active-model-tag' : 'inactive-model-tag'}" title="${acc || 'no data'}">${name}${acc ? ' ' + acc : ''}${inv}</span>`;
+      }).join('');
+    } else activeGrid.innerHTML = '';
+  }
+  const wGrid = document.getElementById('weightsGrid');
+  wGrid.innerHTML = Object.entries(state.weights).map(([name, w]) => {
+    const inv = state.inversions[name] ? ' (inv)' : '';
+    return `<div class="expert-row"><div class="expert-name">${name}</div><div><span class="expert-conf">${w.toFixed(2)}${inv}</span></div></div>`;
+  }).join('');
+}
+
+function renderGlobalTrends() {
+  const grid = document.getElementById('globalTrendsGrid');
+  const msg = document.getElementById('globalTrendsMessage');
+  if (!grid || !msg) return;
+  const patterns = state.globalTrends && state.globalTrends.patterns;
+  if (!patterns || !Object.keys(patterns).length) {
+    grid.innerHTML = ''; msg.classList.remove('hidden'); return;
+  }
+  msg.classList.add('hidden');
+  const list = Object.entries(patterns).map(([k, v]) => {
+    const total = v.total || ((v.wins || 0) + (v.losses || 0)) || 1;
+    const wins = v.wins || 0;
+    const acc = Math.round((wins / total) * 100);
+    return { k, acc, total, wins };
+  }).filter(x => x.total >= 3).sort((a, b) => b.acc - a.acc).slice(0, 10);
+  grid.innerHTML = list.map(x => {
+    const cls = x.acc > 50 ? 'win' : 'loss';
+    return `<div class="trend-row"><span class="trend-name">${x.k.substring(0, 18)}</span><span class="trend-stat ${cls}">${x.acc}% (${x.wins}/${x.total})</span></div>`;
+  }).join('');
+}
+
+function renderControls() {
+  const row = document.getElementById('controlButtons');
+  const msg = document.getElementById('targetMessage');
+  if (state.targetReached) {
+    row.innerHTML = '<button class="btn btn-primary btn-block" onclick="resetAfterTarget()">🏆 Start Next Prediction</button>';
+    msg.classList.remove('hidden'); msg.textContent = '🏆 TARGET COMPLETE — Start next prediction when ready.';
+  } else if (state.running) {
+    row.innerHTML = '<button class="btn btn-secondary btn-block" onclick="stopPrediction()">Stop Prediction</button>';
+    msg.classList.add('hidden');
+  } else {
+    row.innerHTML = '<button class="btn btn-primary btn-block" onclick="startPrediction()">Start Prediction</button>';
+    msg.classList.add('hidden');
+  }
+}
+
+function renderCorsMessage() {
+  const msg = document.getElementById('corsMessage');
+  if (!msg) return;
+  if (state.apiStatus === 'live' || state.history.length >= 5) {
+    msg.classList.add('hidden');
+  } else if (state.proxyPrefix) {
+    msg.classList.remove('hidden'); msg.textContent = '⚠ Using proxy prefix. If no data appears, check the proxy or API status.';
+  } else {
+    msg.classList.remove('hidden'); msg.textContent = '⚠ Live API blocked. Try adding a CORS proxy prefix in Settings (e.g., https://corsproxy.io/?). The app will fall back to archived history if available.';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
